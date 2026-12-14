@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Do Keyword Research in 2026: 6 Ways + Framework - WebSurf</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            background: #0f172a;
+            padding: 24px 0 20px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        .site-header .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .post-title-header {
+            color: #e2e8f0;
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            max-width: 900px;
+            line-height: 1.3;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb-section {
+            background: #ffffff;
+            padding: 14px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breadcrumb {
+            color: #64748b;
+            font-size: 14px;
+        }
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: #475569;
+        }
+
+        /* ===== BLOG WRAPPER ===== */
+        .blog-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            padding: 40px 0 60px;
+        }
+
+        /* ===== MAIN CONTENT - WHITE CONTAINER ===== */
+        .post-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 40px 48px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .post-meta {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .post-meta .category-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .post-title {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .post-body {
+            font-size: 17px;
+        }
+
+        .post-body h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 40px 0 16px;
+            color: #0f172a;
+        }
+        .post-body h3 {
+            font-size: 21px;
+            font-weight: 600;
+            margin: 28px 0 12px;
+            color: #1e293b;
+        }
+        .post-body p {
+            margin-bottom: 18px;
+            color: #334155;
+        }
+        .post-body ul,
+        .post-body ol {
+            margin: 0 0 20px 24px;
+            color: #334155;
+        }
+        .post-body li {
+            margin-bottom: 8px;
+        }
+        .post-body code {
+            background: #eef2f6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #2563eb;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+            margin: 28px 0;
+        }
+        .highlight-box ul {
+            margin: 8px 0 0 20px;
+        }
+        .highlight-box strong {
+            color: #0f172a;
+        }
+
+        .external-link {
+            color: #2563eb;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .external-link:hover {
+            color: #1d4ed8;
+        }
+
+        /* ===== RELATED POSTS ===== */
+        .related-posts {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 2px solid #e2e8f0;
+        }
+        .related-posts h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .related-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 18px 20px 22px;
+            border: 1px solid #eef2f6;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        .related-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-color: #dbeafe;
+        }
+        .related-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .related-card h4 a {
+            color: #0f172a;
+            text-decoration: none;
+        }
+        .related-card h4 a:hover {
+            color: #2563eb;
+        }
+        .related-card .rel-excerpt {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+        .related-card .read-more-link {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .related-card .read-more-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== AUTHOR BIO ===== */
+        .author-bio {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            background: #f8fafc;
+            padding: 20px 24px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border: 1px solid #eef2f6;
+        }
+        .author-bio .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .author-bio .bio-text {
+            font-size: 15px;
+            color: #334155;
+        }
+        .author-bio .bio-text strong {
+            color: #0f172a;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .sidebar-widget {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #eef2f6;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .sidebar-widget h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+
+        /* Categories */
+        .categories-list {
+            list-style: none;
+        }
+        .categories-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .categories-list li:last-child {
+            border-bottom: none;
+        }
+        .categories-list a {
+            color: #334155;
+            text-decoration: none;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .categories-list a:hover {
+            color: #2563eb;
+        }
+
+        /* Recent Posts */
+        .recent-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+        .recent-item .recent-title {
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        .recent-item .recent-title a {
+            color: #0f172a;
+            text-decoration: none;
+        }
+        .recent-item .recent-title a:hover {
+            color: #2563eb;
+        }
+        .recent-item .recent-date {
+            font-size: 13px;
+            color: #94a3b8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* CTA Widget */
+        .cta-widget {
+            background: #0f172a;
+            color: #fff;
+            border: none;
+        }
+        .cta-widget h4 {
+            color: #fff;
+        }
+        .cta-widget p {
+            color: #cbd5e1;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+        .btn-cta {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .btn-cta:hover {
+            background: #1d4ed8;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 32px 0;
+            border-top: 3px solid #2563eb;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        .site-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            color: #fff;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .blog-wrapper {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 28px;
+            }
+            .post-title-header {
+                font-size: 18px;
+            }
+            .post-title {
+                font-size: 30px;
+            }
+            .post-container {
+                padding: 28px 24px;
+            }
+            .author-bio {
+                flex-direction: column;
+                text-align: center;
+            }
+            .post-body {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 14px;
+            }
+            .blog-wrapper {
+                padding: 24px 0 40px;
+                gap: 28px;
+            }
+            .post-container {
+                padding: 20px 16px;
+                border-radius: 10px;
+            }
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+            .post-title {
+                font-size: 26px;
+                line-height: 1.2;
+                margin-bottom: 14px;
+            }
+            .post-body {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+            .post-body h2 {
+                font-size: 20px;
+                margin: 30px 0 12px;
+            }
+            .post-body h3 {
+                font-size: 17px;
+                margin: 22px 0 10px;
+            }
+            .post-body p {
+                margin-bottom: 14px;
+            }
+            .post-body ul,
+            .post-body ol {
+                margin: 0 0 16px 18px;
+            }
+            .post-body code {
+                font-size: 14px;
+                padding: 1px 6px;
+            }
+            .post-meta {
+                font-size: 13px;
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+            .sidebar-widget {
+                padding: 18px;
+            }
+            .highlight-box {
+                padding: 16px 18px;
+                margin: 20px 0;
+            }
+            .author-bio {
+                padding: 16px 18px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .author-bio .avatar {
+                width: 52px;
+                height: 52px;
+                font-size: 20px;
+            }
+            .breadcrumb {
+                font-size: 13px;
+            }
+            .breadcrumb-section {
+                padding: 10px 0;
+            }
+            .site-header {
+                padding: 18px 0 14px;
+            }
+            .post-title-header {
+                font-size: 16px;
+            }
+            .related-posts {
+                margin-top: 36px;
+                padding-top: 24px;
+            }
+            .related-posts h3 {
+                font-size: 19px;
+            }
+            .related-card {
+                padding: 14px 16px 18px;
+            }
+            .cta-widget p {
+                font-size: 14px;
+            }
+            .btn-cta {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            .site-footer {
+                padding: 24px 0;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 10px;
+            }
+            .post-container {
+                padding: 16px 12px;
+            }
+            .post-title {
+                font-size: 22px;
+            }
+            .post-body {
+                font-size: 14px;
+            }
+            .post-body h2 {
+                font-size: 18px;
+            }
+            .post-body h3 {
+                font-size: 16px;
+            }
+            .post-title-header {
+                font-size: 14px;
+            }
+            .logo {
+                font-size: 24px;
+            }
+            .post-meta {
+                font-size: 12px;
+                gap: 8px;
+            }
+            .post-meta .category-badge {
+                font-size: 11px;
+                padding: 1px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">Web<span>Surf</span></div>
+            <h1 class="post-title-header">How to Do Keyword Research in 2026: 6 Ways + Framework</h1>
+        </div>
+    </header>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="https://websurfseocompany.vercel.app">Home</a> / <a href="https://websurfseocompany.vercel.app/blog.html">Blog</a> / <span>How to Do Keyword Research in 2026: 6 Ways + Framework</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BLOG PAGE ===== -->
+    <main class="container">
+        <div class="blog-wrapper">
+
+            <!-- ===== LEFT COLUMN: POST ===== -->
+            <article>
+
+                <!-- White Container -->
+                <div class="post-container">
+
+                    <!-- Post Meta -->
+                    <div class="post-meta">
+                        <span class="category-badge">Keyword Research</span>
+                        <span>📅 June 15, 2026</span>
+                        <span>⏱ 8 min read</span>
+                    </div>
+
+                    <!-- Post Title -->
+                    <h1 class="post-title">How to Do Keyword Research in 2026: 6 Ways + Framework</h1>
+
+                    <!-- Post Body -->
+                    <div class="post-body">
+
+                        <p>Keyword research isn't what it used to be. The old approach of chasing high-volume terms and stuffing them into content no longer works. In 2026, the game has shifted. It's about understanding intent, mapping topics across multiple platforms, and prioritising business value over vanity metrics. This guide walks you through six methods and a framework to find keywords that actually drive results.</p>
+
+                        <h2>Why Keyword Research Has Changed</h2>
+
+                        <p>The traditional approach ranked keywords by search volume. A term with 10,000 monthly searches was automatically considered more valuable than one with 500. That logic no longer holds.</p>
+
+                        <p>High-volume keywords are now frequently answered by AI overviews, featured snippets, or knowledge panels before users need to click. Meanwhile, mid- and long-tail keywords with clear commercial intent often deliver better ROI because they attract users further along the decision journey.</p>
+
+                        <p>Search engines and AI systems now reward content that provides the cleanest, most direct answer to a specific question, not just the most words on a topic[citation:5].</p>
+
+                        <p>If you're serious about building a content strategy that delivers results, working with a <a href="https://websurfseocompany.vercel.app/" class="external-link"><strong>top SEO company in Lagos</strong></a> can help you navigate these complexities and identify the right opportunities for your business.</p>
+
+                        <h2>The Framework: Three Dimensions That Matter</h2>
+
+                        <p>Before diving into the six methods, you need a framework to evaluate your keywords. Every keyword you consider should be scored on three dimensions[citation:9]:</p>
+
+                        <div class="highlight-box">
+                            <strong>📊 The Three-Dimensional Framework:</strong>
+                            <ul>
+                                <li><strong>Business Value:</strong> Will this keyword drive revenue, qualified leads, or meaningful brand awareness?</li>
+                                <li><strong>Ranking Difficulty:</strong> Can you realistically compete for this term given your current domain authority and resources?</li>
+                                <li><strong>Visibility Opportunity:</strong> Will users actually see your content if you rank for this term, or will it be buried under AI overviews and ads?</li>
+                            </ul>
+                        </div>
+
+                        <p>This framework shifts your focus from chasing volume to chasing conversion. A keyword with 200 searches a month and clear buying intent will out-earn one with 20,000 searches and none[citation:5].</p>
+
+                        <h2>Six Methods to Discover Valuable Keywords</h2>
+
+                        <h3>1. Competitor Keyword Gap Analysis</h3>
+
+                        <p>Competitor analysis reveals which keywords drive traffic to similar businesses—and more importantly, which gaps exist in your own strategy.</p>
+
+                        <p>Start by identifying 3–5 direct competitors who rank well in your target market. Use tools like Ahrefs or Semrush to extract their ranking keywords, then filter by metrics that matter: commercial intent, ranking position (top 10), and estimated traffic.</p>
+
+                        <p>Look specifically for keywords where competitors rank on page one but your site doesn't appear in the top 50. These represent immediate opportunities—there's proven demand, and you're currently invisible for these terms[citation:9].</p>
+
+                        <p>For a detailed walkthrough of using these tools, check out <a href="https://help.ahrefs.com/en/articles/735464-what-are-the-best-practices-for-doing-keyword-research-with-the-help-of-ahrefs" class="external-link" target="_blank" rel="noopener noreferrer">Ahrefs' best practices for keyword research</a> and the <a href="https://www.semrush.com/blog/category/seo/keyword-research/" class="external-link" target="_blank" rel="noopener noreferrer">Semrush keyword research blog</a> for updated strategies.</p>
+
+                        <h3>2. Search Console Performance Mining</h3>
+
+                        <p>Google Search Console contains the most valuable keyword data you already own: terms that currently drive impressions and clicks to your site, plus—critically—keywords where you rank on page two or three.</p>
+
+                        <p>Export your Search Console query data for the past 12 months. Filter for queries with more than 50 impressions where your average position is between 11–30. These are low-hanging fruit: you're already relevant for these terms, but not visible enough to capture clicks.</p>
+
+                        <p>Review the existing pages ranking for these queries. Often, minor optimisation—improving title tags, adding internal links, or expanding content depth—can push these pages onto page one within weeks[citation:5].</p>
+
+                        <h3>3. Customer Language and Support Queries</h3>
+
+                        <p>The language your customers actually use is often different from industry jargon or the terms you think are important. Mining customer conversations reveals authentic, intent-rich keywords you won't find in traditional tools.</p>
+
+                        <p>Review support tickets, sales call transcripts, chatbot logs, and customer emails for recurring questions and pain points. How do customers describe their problems before they know the technical solution?</p>
+
+                        <p>For example, a cybersecurity company might optimise for "zero-trust architecture" whilst customers are searching "how to stop employees accessing company data after leaving." Both terms matter, but the customer language often has less competition and higher conversion potential because it reflects earlier-stage awareness[citation:9].</p>
+
+                        <h3>4. Autocomplete and "People Also Ask" Research</h3>
+
+                        <p>Google's autocomplete suggestions and "People Also Ask" boxes aggregate real search behaviour and common follow-up questions. They're free, immediately actionable, and often reveal long-tail variations you won't discover through volume-based tools[citation:7].</p>
+
+                        <p>Start typing your seed keyword into Google and note every autocomplete suggestion. Try variations: add "best", "how", "why", "vs", or location modifiers. Each suggestion represents actual search demand.</p>
+
+                        <p>Search your main keywords and expand every "People Also Ask" question. These questions cascade—each answer reveals 3–4 new related questions. Within minutes you can map 50+ semantically related queries that represent the full scope of user intent around your topic.</p>
+
+                        <p>Repeat this process on YouTube, Amazon, and Reddit. The autocomplete suggestions vary by platform because user behaviour differs[citation:9].</p>
+
+                        <h3>5. Reddit, Forums, and Community Discovery</h3>
+
+                        <p>Online communities reveal unfiltered customer problems, authentic language patterns, and emerging trends before they appear in traditional keyword tools.</p>
+
+                        <p>Identify relevant subreddits, industry forums, and Quora topics where your target audience congregates. Search for recurring questions, complaints, and requests for recommendations.</p>
+
+                        <p>Pay attention to upvoted comments and repeated phrases. If dozens of people describe the same problem using nearly identical language, that's a high-value keyword signal even if search volume data doesn't exist yet[citation:9].</p>
+
+                        <h3>6. AI Prompt Research and Conversational Queries</h3>
+
+                        <p>As audiences increasingly use ChatGPT, Claude, and other AI tools for research, you need to understand how they phrase prompts and what answers they receive.</p>
+
+                        <p>AI search tools accept—and often prefer—much longer, conversational prompts. Users might ask: "What should I look for when hiring an SEO agency for my e-commerce site that's struggling to rank for competitive product keywords?"</p>
+
+                        <p>This shift requires expanding your keyword research to capture the natural language patterns, context, and specificity that people use when interacting with AI[citation:9]. You're not just finding keywords; you're identifying the full scope of questions and problems your content needs to address.</p>
+
+                        <p>To dive deeper into modern keyword research strategies, explore <a href="https://search.google.com/search-console" class="external-link" target="_blank" rel="noopener noreferrer">Google Search Console</a> for your existing data or read more about <a href="https://ahrefs.com/seo/keyword-research" class="external-link" target="_blank" rel="noopener noreferrer">Ahrefs' beginner's guide to keyword research</a> for foundational principles.</p>
+
+                        <h2>Putting It All Together: A Practical Workflow</h2>
+
+                        <p>Here's a simple workflow to apply these six methods:</p>
+
+                        <ol>
+                            <li><strong>Seed your topics:</strong> Start with what you sell and the problems you solve. Pull language from sales calls, support tickets, and reviews.</li>
+                            <li><strong>Expand each seed:</strong> Use tools like Ahrefs or Semrush to surface related terms, questions, and search volumes.</li>
+                            <li><strong>Sort by intent:</strong> Tag every term as informational, commercial, transactional, or navigational.</li>
+                            <li><strong>Cluster into pages:</strong> Group terms that share an intent into one target page. Ten variations of the same question are one page, not ten thin posts.</li>
+                            <li><strong>Score the opportunity:</strong> Weigh volume against ranking difficulty, your current authority, and commercial value.</li>
+                            <li><strong>Map to the funnel:</strong> Assign each cluster to a service page, a pillar article, or a case study, and plan the internal links between them before you write[citation:5].</li>
+                        </ol>
+
+                        <p>Keyword research in 2026 is about identifying which search terms will actually drive business results—not just traffic. The shift from volume-first to business-value-first strategy, combined with the rise of AI search and multi-platform discovery, means you need a framework that prioritises keywords by conversion potential and visibility opportunity[citation:9].</p>
+
+                       
+
+                    </div>
+
+                    <!-- ===== AUTHOR BIO ===== -->
+                    <div class="author-bio">
+                        <div class="avatar">WS</div>
+                        <div class="bio-text">
+                            <strong>The WebSurf Team</strong><br>
+                            WebSurf is the premier SEO company in Lagos, dedicated to turning search rankings into real revenue. We combine technical SEO audits, strategic keyword research, and ethical link building to deliver first-page Google rankings.
+                        </div>
+                    </div>
+
+                    <!-- ===== RELATED POSTS ===== -->
+                    <section class="related-posts">
+                        <h3>📚 You Might Also Like</h3>
+                        <div class="related-grid">
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</a></h4>
+                                <p class="rel-excerpt">Learn the fundamentals of search engine optimization and why it matters for your business.</p>
+                                <a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/content-mapping-strategy">Content Mapping: How to Create Content That Converts</a></h4>
+                                <p class="rel-excerpt">Discover how to map your content to the buyer's journey and create pages that drive real results.</p>
+                                <a href="https://websurfseocompany.vercel.app/content-mapping-strategy" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/competitive-analysis-seo">How to Do Competitive Analysis for SEO (+ Template)</a></h4>
+                                <p class="rel-excerpt">Learn how to analyze your competitors and uncover opportunities to outrank them in search results.</p>
+                                <a href="https://websurfseocompany.vercel.app/competitive-analysis-seo" class="read-more-link">Read More →</a>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+                <!-- End White Container -->
+
+            </article>
+
+            <!-- ===== SIDEBAR ===== -->
+            <aside class="sidebar">
+
+                <!-- Categories -->
+                <div class="sidebar-widget">
+                    <h4>📂 Categories</h4>
+                    <ul class="categories-list">
+                        <li><a href="#">SEO Fundamentals <span>1</span></a></li>
+                        <li><a href="#">Keyword Research <span>1</span></a></li>
+                        <li><a href="#">Technical SEO <span>1</span></a></li>
+                        <li><a href="#">On-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Off-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Link Building <span>1</span></a></li>
+                        <li><a href="#">Local SEO <span>1</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Recent Posts -->
+                <div class="sidebar-widget">
+                    <h4>🕐 Recent Posts</h4>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</a></div>
+                        <span class="recent-date">June 14, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/technical-seo-basics-guide">Technical SEO Basics: Best Practices for Crawling &amp; Indexing</a></div>
+                        <span class="recent-date">June 13, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></div>
+                        <span class="recent-date">June 12, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/off-page-seo-guide">What Is Off-Page SEO? A Guide to Building Authority</a></div>
+                        <span class="recent-date">June 11, 2026</span>
+                    </div>
+                </div>
+
+                <!-- CTA Widget -->
+                <div class="sidebar-widget cta-widget">
+                    <h4>🚀 Get Your Free SEO Audit</h4>
+                    <p>Identify what's holding your site back. No obligation. Delivered within 48 hours.</p>
+                    <a href="contact.html" class="btn-cta">Request Your Free Audit →</a>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 <strong>WebSurf</strong> — The No. 1 SEO Company in Lagos. All rights reserved.</p>
+            <p style="margin-top: 6px; font-size: 13px;">
+                <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="contact.html">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

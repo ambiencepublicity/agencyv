@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ecommerce SEO: How to Optimize Your Online Store for Search - WebSurf</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            background: #0f172a;
+            padding: 20px 0 16px;
+            border-bottom: 3px solid #2563eb;
+            width: 100%;
+        }
+
+        .site-header .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 0 16px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: clamp(22px, 5vw, 34px);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .post-title-header {
+            color: #e2e8f0;
+            font-size: clamp(14px, 2.5vw, 22px);
+            font-weight: 600;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.3;
+            padding: 0 8px;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb-section {
+            background: #fff;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .breadcrumb-section .container {
+            padding: 0 16px;
+        }
+
+        .breadcrumb {
+            color: #64748b;
+            font-size: clamp(12px, 1.5vw, 14px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: #475569;
+        }
+
+        /* ===== BLOG WRAPPER ===== */
+        .blog-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            padding: 24px 0 40px;
+            width: 100%;
+        }
+
+        article,
+        aside {
+            min-width: 0;
+        }
+
+        /* ===== POST CONTAINER ===== */
+        .post-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: clamp(16px, 3vw, 40px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .post-meta {
+            font-size: clamp(12px, 1.2vw, 14px);
+            color: #64748b;
+            margin-bottom: 10px;
+            display: flex;
+            gap: clamp(8px, 1.5vw, 16px);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .post-meta .category-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: clamp(10px, 1vw, 12px);
+        }
+
+        .post-title {
+            font-size: clamp(22px, 4.5vw, 40px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: #0f172a;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body {
+            font-size: clamp(15px, 1.4vw, 17px);
+            width: 100%;
+            overflow-wrap: break-word;
+        }
+
+        .post-body h2 {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            margin: 32px 0 12px;
+            color: #0f172a;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body h3 {
+            font-size: clamp(17px, 2vw, 21px);
+            font-weight: 600;
+            margin: 22px 0 10px;
+            color: #1e293b;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body p {
+            margin-bottom: 16px;
+            color: #334155;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body ul,
+        .post-body ol {
+            margin: 0 0 16px 20px;
+            color: #334155;
+            padding-left: 4px;
+        }
+
+        .post-body li {
+            margin-bottom: 6px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body code {
+            background: #eef2f6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: clamp(13px, 1vw, 15px);
+            color: #1e293b;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .post-body pre {
+            background: #eef2f6;
+            padding: 12px 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            max-width: 100%;
+            width: 100%;
+            display: block;
+            margin: 16px 0;
+            font-size: clamp(13px, 1vw, 15px);
+        }
+
+        .post-body pre code {
+            background: transparent;
+            padding: 0;
+            font-size: inherit;
+            white-space: pre;
+            word-wrap: normal;
+            overflow-wrap: normal;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #2563eb;
+            padding: clamp(14px, 2vw, 22px);
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .highlight-box ul {
+            margin: 6px 0 0 18px;
+            padding-left: 4px;
+        }
+
+        .highlight-box strong {
+            color: #0f172a;
+        }
+
+        .external-link {
+            color: #2563eb;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+        }
+        .external-link:hover {
+            color: #1d4ed8;
+        }
+
+        /* ===== RELATED POSTS ===== */
+        .related-posts {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 2px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .related-posts h3 {
+            font-size: clamp(18px, 2.5vw, 22px);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .related-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 16px 18px 20px;
+            border: 1px solid #eef2f6;
+            transition: box-shadow 0.2s, border-color 0.2s;
+            width: 100%;
+        }
+
+        .related-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            border-color: #dbeafe;
+        }
+
+        .related-card h4 {
+            font-size: clamp(14px, 1.4vw, 16px);
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .related-card h4 a {
+            color: #0f172a;
+            text-decoration: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .related-card h4 a:hover {
+            color: #2563eb;
+        }
+
+        .related-card .rel-excerpt {
+            font-size: clamp(13px, 1.1vw, 14px);
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .related-card .read-more-link {
+            display: inline-block;
+            font-size: clamp(13px, 1vw, 14px);
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .related-card .read-more-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== AUTHOR BIO ===== */
+        .author-bio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            background: #f8fafc;
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin-top: 32px;
+            border: 1px solid #eef2f6;
+            text-align: center;
+            width: 100%;
+        }
+
+        .author-bio .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .author-bio .bio-text {
+            font-size: clamp(13px, 1.2vw, 15px);
+            color: #334155;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .author-bio .bio-text strong {
+            color: #0f172a;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .sidebar-widget {
+            background: #fff;
+            border-radius: 12px;
+            padding: clamp(16px, 2.5vw, 24px);
+            border: 1px solid #eef2f6;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            width: 100%;
+        }
+
+        .sidebar-widget h4 {
+            font-size: clamp(16px, 1.8vw, 18px);
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .categories-list {
+            list-style: none;
+            width: 100%;
+        }
+
+        .categories-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .categories-list li:last-child {
+            border-bottom: none;
+        }
+
+        .categories-list a {
+            color: #334155;
+            text-decoration: none;
+            font-size: clamp(13px, 1.1vw, 15px);
+            display: flex;
+            justify-content: space-between;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .categories-list a:hover {
+            color: #2563eb;
+        }
+
+        .recent-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item .recent-title {
+            font-size: clamp(13px, 1.1vw, 15px);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .recent-item .recent-title a {
+            color: #0f172a;
+            text-decoration: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .recent-item .recent-title a:hover {
+            color: #2563eb;
+        }
+
+        .recent-item .recent-date {
+            font-size: clamp(11px, 1vw, 13px);
+            color: #94a3b8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .cta-widget {
+            background: #0f172a;
+            color: #fff;
+            border: none;
+        }
+
+        .cta-widget h4 {
+            color: #fff;
+        }
+
+        .cta-widget p {
+            color: #cbd5e1;
+            font-size: clamp(13px, 1.1vw, 15px);
+            margin-bottom: 16px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .btn-cta {
+            display: block;
+            background: #2563eb;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+            transition: background 0.2s;
+            font-size: clamp(13px, 1vw, 14px);
+        }
+
+        .btn-cta:hover {
+            background: #1d4ed8;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 24px 0;
+            border-top: 3px solid #2563eb;
+            text-align: center;
+            font-size: clamp(12px, 1.2vw, 14px);
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .site-footer .container {
+            padding: 0 16px;
+        }
+
+        .site-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            color: #fff;
+        }
+
+        /* ============================================================
+                   RESPONSIVE BREAKPOINTS
+                   ============================================================ */
+
+        @media (min-width: 769px) {
+            .blog-wrapper {
+                grid-template-columns: 2fr 1fr;
+                gap: 32px;
+                padding: 32px 0 48px;
+            }
+
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .author-bio {
+                flex-direction: row;
+                text-align: left;
+            }
+
+            .post-container {
+                padding: 32px 36px;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .related-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .post-container {
+                padding: 40px 48px;
+            }
+
+            .blog-wrapper {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .post-container {
+                padding: 14px 12px;
+                border-radius: 8px;
+            }
+
+            .post-title {
+                font-size: 20px;
+            }
+
+            .post-body {
+                font-size: 14px;
+            }
+
+            .post-body h2 {
+                font-size: 18px;
+            }
+
+            .post-body h3 {
+                font-size: 16px;
+            }
+
+            .post-body ul,
+            .post-body ol {
+                margin: 0 0 14px 16px;
+            }
+
+            .highlight-box {
+                padding: 12px 14px;
+            }
+
+            .sidebar-widget {
+                padding: 14px 12px;
+            }
+
+            .related-card {
+                padding: 12px 14px 16px;
+            }
+
+            .author-bio {
+                padding: 14px 14px;
+            }
+
+            .author-bio .avatar {
+                width: 44px;
+                height: 44px;
+                font-size: 16px;
+            }
+
+            .btn-cta {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .post-title-header {
+                font-size: 13px;
+            }
+
+            .post-meta {
+                font-size: 11px;
+                gap: 6px;
+            }
+
+            .post-meta .category-badge {
+                font-size: 10px;
+                padding: 1px 8px;
+            }
+
+            .breadcrumb {
+                font-size: 11px;
+            }
+        }
+
+        img,
+        iframe,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a,
+        p,
+        li,
+        h1,
+        h2,
+        h3,
+        h4,
+        span {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">Web<span>Surf</span></div>
+            <h1 class="post-title-header">Ecommerce SEO: How to Optimize Your Online Store for Search</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="https://websurfseocompany.vercel.app">Home</a> / <a href="https://websurfseocompany.vercel.app/blog.html">Blog</a> / <span>Ecommerce SEO: How to Optimize Your Online Store for Search</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="blog-wrapper">
+
+            <article>
+
+                <div class="post-container">
+
+                    <div class="post-meta">
+                        <span class="category-badge">Ecommerce SEO</span>
+                        <span>📅 June 19, 2026</span>
+                        <span>⏱ 9 min read</span>
+                    </div>
+
+                    <h1 class="post-title">Ecommerce SEO: How to Optimize Your Online Store for Search</h1>
+
+                    <div class="post-body">
+
+                        <p>You've built an online store with great products. But nobody's buying because nobody's finding you. That's where ecommerce SEO comes in. It's the practice of optimising your online store to rank higher in search results and attract qualified buyers.</p>
+
+                        <p>Ecommerce SEO is different from standard SEO. You're not just optimising for content—you're optimising product pages, category pages, and the entire shopping experience. Get it right, and you'll attract visitors who are ready to buy.</p>
+
+                        <p>This guide covers everything you need to know about ecommerce SEO, from product page optimisation to technical considerations.</p>
+
+                        <h2>Why Ecommerce SEO Matters</h2>
+
+                        <p>For online stores, organic search is often the primary source of traffic and revenue. Here's why ecommerce SEO deserves your attention:</p>
+
+                        <ul>
+                            <li><strong>Buyer intent:</strong> People searching for products are further along in the buying journey than those browsing social media.</li>
+                            <li><strong>Cost-effective:</strong> Organic traffic is free compared to paid ads, which require ongoing spend.</li>
+                            <li><strong>Compound returns:</strong> Optimised product pages continue to generate traffic and sales over time.</li>
+                            <li><strong>Competitive advantage:</strong> Many ecommerce sites neglect SEO, creating opportunities for those who do it well.</li>
+                        </ul>
+
+                        <p>If you're new to SEO, start with our <a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide"><strong>beginner's guide to SEO</strong></a> to understand the fundamentals before diving into ecommerce specifics.</p>
+
+                        <h2>Product Page Optimisation</h2>
+
+                        <p>Your product pages are where the magic happens. Here's how to optimise each element.</p>
+
+                        <h3>Product Titles</h3>
+
+                        <p>Your product title is the most important on-page element for ecommerce. It's what appears in search results and often determines whether someone clicks.</p>
+
+                        <p>Best practices:</p>
+
+                        <ul>
+                            <li>Include the product name, key attributes, and brand.</li>
+                            <li>Place the most important keywords near the beginning.</li>
+                            <li>Avoid generic titles like "Blue Shirt" when "Men's Blue Cotton Shirt - Size L" is better.</li>
+                            <li>Keep it readable—write for humans, not just search engines.</li>
+                        </ul>
+
+                        <h3>Product Descriptions</h3>
+
+                        <p>Product descriptions are your chance to convince visitors to buy. They also provide valuable content for search engines.</p>
+
+                        <p>Best practices:</p>
+
+                        <ul>
+                            <li>Write unique descriptions for each product. Avoid manufacturer boilerplate.</li>
+                            <li>Include relevant keywords naturally—don't stuff them.</li>
+                            <li>Focus on benefits, not just features.</li>
+                            <li>Use clear, scannable formatting with bullet points.</li>
+                            <li>Answer common questions customers might have.</li>
+                        </ul>
+
+                        <div class="highlight-box">
+                            <strong>📌 Pro Tip</strong>
+                            <p style="margin-top: 6px;">Product descriptions that answer customer questions in detail are more likely to rank. Think about what people search for when looking for your product.</p>
+                        </div>
+
+                        <h3>Product Images</h3>
+
+                        <p>Images are critical for ecommerce. They help customers visualise products and can drive traffic through image search.</p>
+
+                        <p>Best practices:</p>
+
+                        <ul>
+                            <li>Use high-quality, multiple-angle images.</li>
+                            <li>Optimise file names with descriptive keywords.</li>
+                            <li>Write detailed alt text for accessibility and SEO.</li>
+                            <li>Compress images to maintain fast load times.</li>
+                        </ul>
+
+                        <h3>Product Schema Markup</h3>
+
+                        <p>Schema markup helps search engines display rich results for your products, including price, availability, and reviews.</p>
+
+                        <p>Implementing product schema can lead to:</p>
+
+                        <ul>
+                            <li>Rich snippets with pricing and star ratings.</li>
+                            <li>Higher click-through rates from search results.</li>
+                            <li>Better visibility for product-related queries.</li>
+                        </ul>
+
+                        <p>For detailed guidance on on-page optimisation, read our <a href="https://websurfseocompany.vercel.app/on-page-seo-guide"><strong>complete guide to on-page SEO</strong></a>.</p>
+
+                        <h2>Category Page Optimisation</h2>
+
+                        <p>Category pages are often the most important pages on an ecommerce site. They rank for broad product terms and can capture high-intent traffic.</p>
+
+                        <p>Best practices for category pages:</p>
+
+                        <ul>
+                            <li>Write unique category descriptions that include relevant keywords.</li>
+                            <li>Use category titles that include important terms.</li>
+                            <li>Organise subcategories logically.</li>
+                            <li>Include internal links to important products.</li>
+                            <li>Add content beyond just product listings—consider guides or comparisons.</li>
+                        </ul>
+
+                        <h2>Ecommerce Technical SEO</h2>
+
+                        <p>Technical issues can cripple an ecommerce site. Here's what to focus on.</p>
+
+                        <h3>Site Structure</h3>
+
+                        <p>A clean, logical site structure helps both users and search engines navigate your store.</p>
+
+                        <p>Key principles:</p>
+
+                        <ul>
+                            <li>Keep URLs simple and readable (e.g., /mens-shirts/blue-cotton-shirt).</li>
+                            <li>Use a flat hierarchy where possible.</li>
+                            <li>Ensure every page is reachable within a few clicks.</li>
+                            <li>Use internal linking to distribute authority.</li>
+                        </ul>
+
+                        <h3>Faceted Navigation and Duplicate Content</h3>
+
+                        <p>Faceted navigation (filtering by colour, size, etc.) can create duplicate content issues.</p>
+
+                        <p>Solutions:</p>
+
+                        <ul>
+                            <li>Use canonical tags on filtered pages.</li>
+                            <li>Use noindex for low-value filter pages.</li>
+                            <li>Block unnecessary parameters in robots.txt.</li>
+                            <li>Use JavaScript to filter without creating new URLs where possible.</li>
+                        </ul>
+
+                        <h3>Site Speed</h3>
+
+                        <p>Speed matters for ecommerce. Slow sites lose customers and rank poorly.</p>
+
+                        <p>Key optimisations:</p>
+
+                        <ul>
+                            <li>Compress and optimise images.</li>
+                            <li>Use a content delivery network (CDN).</li>
+                            <li>Minify CSS, JavaScript, and HTML.</li>
+                            <li>Implement lazy loading for images.</li>
+                            <li>Choose a fast, reliable hosting provider.</li>
+                        </ul>
+
+                        <h3>Mobile Optimisation</h3>
+
+                        <p>Most ecommerce traffic comes from mobile devices. Your site must work well on phones.</p>
+
+                        <p>Mobile best practices:</p>
+
+                        <ul>
+                            <li>Use responsive design.</li>
+                            <li>Ensure buttons and links are easy to tap.</li>
+                            <li>Keep forms simple.</li>
+                            <li>Use large, readable fonts.</li>
+                            <li>Test on real devices.</li>
+                        </ul>
+
+                        <h2>Product Reviews and User-Generated Content</h2>
+
+                        <p>Reviews and user-generated content provide fresh content and build trust with customers.</p>
+
+                        <p>Benefits:</p>
+
+                        <ul>
+                            <li>Reviews add unique content to product pages.</li>
+                            <li>Ratings appear in rich snippets.</li>
+                            <li>Positive reviews improve conversion rates.</li>
+                            <li>User-generated content signals authenticity.</li>
+                        </ul>
+
+                        <h2>Internal Linking for Ecommerce</h2>
+
+                        <p>Internal linking helps distribute authority and guide customers through your store.</p>
+
+                        <p>Best practices:</p>
+
+                        <ul>
+                            <li>Link from category pages to relevant products.</li>
+                            <li>Link between related products (e.g., "customers also bought").</li>
+                            <li>Use descriptive anchor text with relevant keywords.</li>
+                            <li>Create content that links to products naturally.</li>
+                            <li>Use breadcrumbs to improve navigation.</li>
+                        </ul>
+
+                        <h2>Ecommerce SEO Strategy</h2>
+
+                        <p>Building a sustainable ecommerce SEO strategy requires a systematic approach.</p>
+
+                        <ol>
+                            <li><strong>Keyword research:</strong> Identify the terms your customers use to find products like yours.</li>
+                            <li><strong>On-page optimisation:</strong> Optimise product and category pages with target keywords.</li>
+                            <li><strong>Content creation:</strong> Develop blog posts, guides, and resources that attract links and traffic.</li>
+                            <li><strong>Technical audits:</strong> Regularly check for indexing issues, speed problems, and mobile issues.</li>
+                            <li><strong>Monitor and adjust:</strong> Track rankings, traffic, and conversions. Adjust your strategy based on performance.</li>
+                        </ol>
+
+                        <p>Ecommerce SEO is a long-term investment. The earlier you start, the more value you'll accumulate over time. Every optimised product page is an asset that can generate sales for years.</p>
+
+                        <p>If you need professional help optimising your online store, working with an <a href="https://websurfseocompany.vercel.app/" class="external-link"><strong>expert SEO company in Lagos</strong></a> can accelerate your results and help you avoid costly mistakes.</p>
+
+                    </div>
+
+                    <!-- ===== AUTHOR BIO ===== -->
+                    <div class="author-bio">
+                        <div class="avatar">WS</div>
+                        <div class="bio-text">
+                            <strong>The WebSurf Team</strong><br />
+                            WebSurf is the premier SEO company in Lagos, dedicated to turning search rankings into real revenue. We combine technical SEO audits, strategic keyword research, and ethical link building to deliver first-page Google rankings.
+                        </div>
+                    </div>
+
+                    <!-- ===== RELATED POSTS ===== -->
+                    <section class="related-posts">
+                        <h3>📚 You Might Also Like</h3>
+                        <div class="related-grid">
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</a></h4>
+                                <p class="rel-excerpt">Learn the fundamentals of search engine optimization and why it matters for your business.</p>
+                                <a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></h4>
+                                <p class="rel-excerpt">Master the art of optimizing individual pages to rank higher and attract the right visitors.</p>
+                                <a href="https://websurfseocompany.vercel.app/on-page-seo-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/off-page-seo-guide">What Is Off-Page SEO? A Guide to Building Authority</a></h4>
+                                <p class="rel-excerpt">Discover how off-page signals, particularly backlinks, build your site's reputation and rankings.</p>
+                                <a href="https://websurfseocompany.vercel.app/off-page-seo-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+
+            </article>
+
+            <aside class="sidebar">
+
+                <div class="sidebar-widget">
+                    <h4>📂 Categories</h4>
+                    <ul class="categories-list">
+                        <li><a href="#">SEO Fundamentals <span>1</span></a></li>
+                        <li><a href="#">Keyword Research <span>1</span></a></li>
+                        <li><a href="#">Technical SEO <span>1</span></a></li>
+                        <li><a href="#">On-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Off-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Ecommerce SEO <span>1</span></a></li>
+                        <li><a href="#">Local SEO <span>1</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h4>🕐 Recent Posts</h4>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</a></div>
+                        <span class="recent-date">June 14, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026">How to Do Keyword Research in 2026: 6 Ways + Framework</a></div>
+                        <span class="recent-date">June 15, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/technical-seo-basics-guide">Technical SEO Basics: Best Practices for Crawling &amp; Indexing</a></div>
+                        <span class="recent-date">June 16, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></div>
+                        <span class="recent-date">June 17, 2026</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget cta-widget">
+                    <h4>🚀 Get Your Free SEO Audit</h4>
+                    <p>Identify what's holding your site back. No obligation. Delivered within 48 hours.</p>
+                    <a href="contact.html" class="btn-cta">Request Your Free Audit →</a>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 <strong>WebSurf</strong> — The No. 1 SEO Company in Lagos. All rights reserved.</p>
+            <p style="margin-top: 6px; font-size: clamp(11px, 1vw, 13px);">
+                <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="contact.html">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

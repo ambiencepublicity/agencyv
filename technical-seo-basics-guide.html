@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technical SEO Basics: Best Practices for Crawling & Indexing - WebSurf</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            background: #0f172a;
+            padding: 20px 0 16px;
+            border-bottom: 3px solid #2563eb;
+            width: 100%;
+        }
+
+        .site-header .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 0 16px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: clamp(22px, 5vw, 34px);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .post-title-header {
+            color: #e2e8f0;
+            font-size: clamp(14px, 2.5vw, 22px);
+            font-weight: 600;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.3;
+            padding: 0 8px;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb-section {
+            background: #fff;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .breadcrumb-section .container {
+            padding: 0 16px;
+        }
+
+        .breadcrumb {
+            color: #64748b;
+            font-size: clamp(12px, 1.5vw, 14px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: #475569;
+        }
+
+        /* ===== BLOG WRAPPER ===== */
+        .blog-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            padding: 24px 0 40px;
+            width: 100%;
+        }
+
+        article, aside {
+            min-width: 0;
+        }
+
+        /* ===== POST CONTAINER ===== */
+        .post-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: clamp(16px, 3vw, 40px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .post-meta {
+            font-size: clamp(12px, 1.2vw, 14px);
+            color: #64748b;
+            margin-bottom: 10px;
+            display: flex;
+            gap: clamp(8px, 1.5vw, 16px);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .post-meta .category-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: clamp(10px, 1vw, 12px);
+        }
+
+        .post-title {
+            font-size: clamp(22px, 4.5vw, 40px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: #0f172a;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body {
+            font-size: clamp(15px, 1.4vw, 17px);
+            width: 100%;
+            overflow-wrap: break-word;
+        }
+
+        .post-body h2 {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            margin: 32px 0 12px;
+            color: #0f172a;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body h3 {
+            font-size: clamp(17px, 2vw, 21px);
+            font-weight: 600;
+            margin: 22px 0 10px;
+            color: #1e293b;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body p {
+            margin-bottom: 16px;
+            color: #334155;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body ul,
+        .post-body ol {
+            margin: 0 0 16px 20px;
+            color: #334155;
+            padding-left: 4px;
+        }
+
+        .post-body li {
+            margin-bottom: 6px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body code {
+            background: #eef2f6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: clamp(13px, 1vw, 15px);
+            color: #1e293b;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .post-body pre {
+            background: #eef2f6;
+            padding: 12px 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            max-width: 100%;
+            width: 100%;
+            display: block;
+            margin: 16px 0;
+            font-size: clamp(13px, 1vw, 15px);
+        }
+
+        .post-body pre code {
+            background: transparent;
+            padding: 0;
+            font-size: inherit;
+            white-space: pre;
+            word-wrap: normal;
+            overflow-wrap: normal;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #2563eb;
+            padding: clamp(14px, 2vw, 22px);
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .highlight-box ul {
+            margin: 6px 0 0 18px;
+            padding-left: 4px;
+        }
+
+        .highlight-box strong {
+            color: #0f172a;
+        }
+
+        .external-link {
+            color: #2563eb;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+        }
+        .external-link:hover {
+            color: #1d4ed8;
+        }
+
+        /* ===== RELATED POSTS ===== */
+        .related-posts {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 2px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .related-posts h3 {
+            font-size: clamp(18px, 2.5vw, 22px);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .related-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 16px 18px 20px;
+            border: 1px solid #eef2f6;
+            transition: box-shadow 0.2s, border-color 0.2s;
+            width: 100%;
+        }
+
+        .related-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            border-color: #dbeafe;
+        }
+
+        .related-card h4 {
+            font-size: clamp(14px, 1.4vw, 16px);
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .related-card h4 a {
+            color: #0f172a;
+            text-decoration: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .related-card h4 a:hover {
+            color: #2563eb;
+        }
+
+        .related-card .rel-excerpt {
+            font-size: clamp(13px, 1.1vw, 14px);
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .related-card .read-more-link {
+            display: inline-block;
+            font-size: clamp(13px, 1vw, 14px);
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .related-card .read-more-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== AUTHOR BIO ===== */
+        .author-bio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            background: #f8fafc;
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin-top: 32px;
+            border: 1px solid #eef2f6;
+            text-align: center;
+            width: 100%;
+        }
+
+        .author-bio .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .author-bio .bio-text {
+            font-size: clamp(13px, 1.2vw, 15px);
+            color: #334155;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .author-bio .bio-text strong {
+            color: #0f172a;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .sidebar-widget {
+            background: #fff;
+            border-radius: 12px;
+            padding: clamp(16px, 2.5vw, 24px);
+            border: 1px solid #eef2f6;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            width: 100%;
+        }
+
+        .sidebar-widget h4 {
+            font-size: clamp(16px, 1.8vw, 18px);
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .categories-list {
+            list-style: none;
+            width: 100%;
+        }
+
+        .categories-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .categories-list li:last-child {
+            border-bottom: none;
+        }
+
+        .categories-list a {
+            color: #334155;
+            text-decoration: none;
+            font-size: clamp(13px, 1.1vw, 15px);
+            display: flex;
+            justify-content: space-between;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .categories-list a:hover {
+            color: #2563eb;
+        }
+
+        .recent-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item .recent-title {
+            font-size: clamp(13px, 1.1vw, 15px);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .recent-item .recent-title a {
+            color: #0f172a;
+            text-decoration: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .recent-item .recent-title a:hover {
+            color: #2563eb;
+        }
+
+        .recent-item .recent-date {
+            font-size: clamp(11px, 1vw, 13px);
+            color: #94a3b8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .cta-widget {
+            background: #0f172a;
+            color: #fff;
+            border: none;
+        }
+
+        .cta-widget h4 {
+            color: #fff;
+        }
+
+        .cta-widget p {
+            color: #cbd5e1;
+            font-size: clamp(13px, 1.1vw, 15px);
+            margin-bottom: 16px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .btn-cta {
+            display: block;
+            background: #2563eb;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+            transition: background 0.2s;
+            font-size: clamp(13px, 1vw, 14px);
+        }
+
+        .btn-cta:hover {
+            background: #1d4ed8;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 24px 0;
+            border-top: 3px solid #2563eb;
+            text-align: center;
+            font-size: clamp(12px, 1.2vw, 14px);
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .site-footer .container {
+            padding: 0 16px;
+        }
+
+        .site-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            color: #fff;
+        }
+
+        /* ============================================================
+                   RESPONSIVE BREAKPOINTS
+                   ============================================================ */
+
+        @media (min-width: 769px) {
+            .blog-wrapper {
+                grid-template-columns: 2fr 1fr;
+                gap: 32px;
+                padding: 32px 0 48px;
+            }
+
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .author-bio {
+                flex-direction: row;
+                text-align: left;
+            }
+
+            .post-container {
+                padding: 32px 36px;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .related-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .post-container {
+                padding: 40px 48px;
+            }
+
+            .blog-wrapper {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .post-container {
+                padding: 14px 12px;
+                border-radius: 8px;
+            }
+
+            .post-title {
+                font-size: 20px;
+            }
+
+            .post-body {
+                font-size: 14px;
+            }
+
+            .post-body h2 {
+                font-size: 18px;
+            }
+
+            .post-body h3 {
+                font-size: 16px;
+            }
+
+            .post-body ul,
+            .post-body ol {
+                margin: 0 0 14px 16px;
+            }
+
+            .highlight-box {
+                padding: 12px 14px;
+            }
+
+            .sidebar-widget {
+                padding: 14px 12px;
+            }
+
+            .related-card {
+                padding: 12px 14px 16px;
+            }
+
+            .author-bio {
+                padding: 14px 14px;
+            }
+
+            .author-bio .avatar {
+                width: 44px;
+                height: 44px;
+                font-size: 16px;
+            }
+
+            .btn-cta {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .post-title-header {
+                font-size: 13px;
+            }
+
+            .post-meta {
+                font-size: 11px;
+                gap: 6px;
+            }
+
+            .post-meta .category-badge {
+                font-size: 10px;
+                padding: 1px 8px;
+            }
+
+            .breadcrumb {
+                font-size: 11px;
+            }
+        }
+
+        img,
+        iframe,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a, p, li, h1, h2, h3, h4, span {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">Web<span>Surf</span></div>
+            <h1 class="post-title-header">Technical SEO Basics: Best Practices for Crawling &amp; Indexing</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="https://websurfseocompany.vercel.app">Home</a> / <a href="https://websurfseocompany.vercel.app/blog.html">Blog</a> / <span>Technical SEO Basics: Best Practices for Crawling &amp; Indexing</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="blog-wrapper">
+
+            <article>
+
+                <div class="post-container">
+
+                    <div class="post-meta">
+                        <span class="category-badge">Technical SEO</span>
+                        <span>📅 June 16, 2026</span>
+                        <span>⏱ 7 min read</span>
+                    </div>
+
+                    <h1 class="post-title">Technical SEO Basics: Best Practices for Crawling &amp; Indexing</h1>
+
+                    <div class="post-body">
+
+                        <p>You've published excellent content. You've done your keyword research. But your pages still aren't appearing in search results. The culprit is often technical: search engine bots can't find your content, or they find it but can't understand it.</p>
+
+                        <p>Search engines rely on a complex web of signals to index and rank pages. If technical barriers block these signals, even the most helpful content stays invisible.</p>
+
+                        <p>This guide covers the fundamentals of technical SEO—the foundation every successful search strategy needs.</p>
+
+                        <h2>Search Engine Crawling Basics</h2>
+
+                        <p>Search engines send automated bots—often called crawlers or spiders—to discover new and updated content across the web. These bots follow links, revisit known pages, and bring back data for the search engine's index.</p>
+
+                        <p>Think of crawling as the search engine's way of asking, "What's out there?" It's the first step before any page can rank.</p>
+
+                        <p>Here's how the process works:</p>
+
+                        <ul>
+                            <li>Crawlers start with a list of known URLs from previous crawls, XML sitemaps, and discovered links.</li>
+                            <li>They analyse each page's content, structure, and links.</li>
+                            <li>They follow internal and external links to discover new pages.</li>
+                            <li>They return to the index with information about each page.</li>
+                        </ul>
+
+                        <p>Google's crawl rate—how many pages it crawls on a site—is determined by how important Google thinks those pages are. Faster, more authoritative sites get crawled more frequently than slower, less popular ones.</p>
+
+                        <p>If you're just getting started with SEO, read our <a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide"><strong>complete beginner's guide to SEO</strong></a> to understand the fundamentals before diving into technical aspects.</p>
+
+                        <p>Understanding <a href="https://developers.google.com/search/docs/crawling-indexing" class="external-link" target="_blank" rel="noopener noreferrer">how Google's crawler works</a> is essential for diagnosing indexing issues.</p>
+
+                        <h2>XML Sitemaps</h2>
+
+                        <p>An XML sitemap is a file that lists all the important pages on your site. It helps search engines discover content they might otherwise miss, especially on larger or more complex websites.</p>
+
+                        <p>Not all pages need to be in your sitemap. Here's a smart approach:</p>
+
+                        <ul>
+                            <li>Include your most important pages, category pages, and high-value content.</li>
+                            <li>Exclude thin content, duplicate pages, and parameters.</li>
+                            <li>Keep your sitemap clean—search engines prefer manageable, prioritised lists.</li>
+                        </ul>
+
+                        <p>Submit your sitemap to Google Search Console and Bing Webmaster Tools. This notifies search engines and helps you monitor how many pages are actually indexed.</p>
+
+                        <p>The <a href="https://www.sitemaps.org/" class="external-link" target="_blank" rel="noopener noreferrer">official sitemaps protocol</a> provides detailed guidance on creating and submitting sitemaps.</p>
+
+                        <h2>robots.txt and Controlling Access</h2>
+
+                        <p>The robots.txt file tells crawlers which parts of your site they should or shouldn't access. It's one of the first files a crawler checks when it arrives.</p>
+
+                        <p>Common uses include:</p>
+
+                        <ul>
+                            <li>Preventing crawlers from wasting resources on irrelevant pages like admin areas or internal search results.</li>
+                            <li>Blocking low-value pages that you don't want in search results.</li>
+                            <li>Specifying the location of your XML sitemap.</li>
+                        </ul>
+
+                        <div class="highlight-box">
+                            <strong>⚠️ Important Caution</strong>
+                            <p style="margin-top: 6px;">The robots.txt file is a directive, not a command. It doesn't guarantee that search engines won't crawl blocked pages. If you want pages to be completely hidden from search results, use noindex tags instead.</p>
+                        </div>
+
+                        <p>A well-structured robots.txt file helps crawlers focus on what matters, improving crawl efficiency and preserving your crawl budget.</p>
+
+                        <h2>Understanding Google's Crawl Budget</h2>
+
+                        <p>Crawl budget is the number of pages a search engine crawls on your site in a given time frame. It's not a problem for most small and medium sites, but it's critical for large websites with hundreds of thousands of pages.</p>
+
+                        <p>Two factors determine crawl budget:</p>
+
+                        <ul>
+                            <li><strong>Crawl capacity:</strong> How fast and stable is your server? If Googlebot hits performance problems, it will crawl less aggressively.</li>
+                            <li><strong>Crawl demand:</strong> How important and popular is your site? Google allocates more budget to sites with high authority and fresh, valuable content.</li>
+                        </ul>
+
+                        <p>Optimise your crawl budget by:</p>
+
+                        <ul>
+                            <li>Fixing broken links and 404s that waste crawl requests.</li>
+                            <li>Reducing duplicate content and low-value pages.</li>
+                            <li>Optimising site speed to improve crawl efficiency.</li>
+                            <li>Using clean, logical URLs that avoid unnecessary parameters.</li>
+                        </ul>
+
+                        <h2>Canonical Tags</h2>
+
+                        <p>A canonical tag signals to search engines which version of a page is the definitive one. It's essential when you have duplicate or very similar content across multiple URLs.</p>
+
+                        <p>You might have duplicate pages because of:</p>
+
+                        <ul>
+                            <li>URL parameters like tracking codes (e.g., ?utm_source=twitter).</li>
+                            <li>Print versions of pages.</li>
+                            <li>Blog content published in multiple categories.</li>
+                            <li>HTTP vs. HTTPS versions.</li>
+                        </ul>
+
+                        <p>Without canonical tags, search engines waste crawl budget processing duplicates and may rank the wrong page.</p>
+
+                        <p>To implement, add this to the head section of each page:</p>
+
+                        <pre><code>&lt;link rel="canonical" href="https://yourdomain.com/page-title/" /&gt;</code></pre>
+
+                        <p>Always use absolute URLs in canonical tags. Relative URLs can cause confusion and lead to unintended indexing issues.</p>
+
+                        <p>Google's <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" class="external-link" target="_blank" rel="noopener noreferrer">guide on consolidating duplicate URLs</a> offers detailed best practices.</p>
+
+                        <h2>Redirects and URL Changes</h2>
+
+                        <p>When you change URLs, you need to tell search engines where to find the new version. Redirects help you avoid losing traffic and preserve authority.</p>
+
+                        <p>Two common types:</p>
+
+                        <ul>
+                            <li><strong>301 redirects:</strong> Permanent moves. They pass most authority to the new URL and are used for content that no longer exists at the old URL.</li>
+                            <li><strong>302 redirects:</strong> Temporary moves. They don't pass authority and are appropriate only for short-term situations.</li>
+                        </ul>
+
+                        <p>Common scenarios where redirects are used:</p>
+
+                        <ul>
+                            <li>Consolidating content to avoid cannibalisation.</li>
+                            <li>Restructuring your site architecture.</li>
+                            <li>Removing obsolete content that still has links.</li>
+                            <li>Switching from HTTP to HTTPS.</li>
+                        </ul>
+
+                        <p>Avoid redirect chains—multiple redirects in a row—because they slow down page load and waste link authority. Keep redirects to a single hop whenever possible.</p>
+
+                        <h2>Structured Data</h2>
+
+                        <p>Structured data helps search engines understand your content in a precise, machine-readable way. It's code added to your pages that explains what things mean, not just what they say.</p>
+
+                        <p>Common types of structured data include:</p>
+
+                        <ul>
+                            <li><strong>Article:</strong> Headline, author, publication date.</li>
+                            <li><strong>Breadcrumb:</strong> Site navigation hierarchy.</li>
+                            <li><strong>Product:</strong> Price, availability, reviews.</li>
+                            <li><strong>FAQ:</strong> Questions and answers.</li>
+                            <li><strong>Local Business:</strong> Address, phone, opening hours.</li>
+                        </ul>
+
+                        <p>Implementing structured data doesn't guarantee rich snippets or enhanced results, but it significantly increases the likelihood of appearing with extra visual elements in search results.</p>
+
+                        <p>Test your structured data with <a href="https://developers.google.com/search/docs/appearance/rich-results" class="external-link" target="_blank" rel="noopener noreferrer">Google's rich results test tool</a> before publishing.</p>
+
+                        <h2>HTTPS and Security</h2>
+
+                        <p>HTTPS is a fundamental ranking signal and an essential trust signal for users. It encrypts data between your server and the browser, protecting sensitive information.</p>
+
+                        <p>If you're still running HTTP, you're sending a negative signal to both users and search engines. Modern browsers flag HTTP sites as "not secure," which kills trust before users even read a word.</p>
+
+                        <p>Migrating to HTTPS involves:</p>
+
+                        <ul>
+                            <li>Purchasing and installing an SSL certificate.</li>
+                            <li>Updating internal links to use HTTPS.</li>
+                            <li>Setting up 301 redirects from HTTP to HTTPS.</li>
+                            <li>Updating your sitemap and Google Search Console settings.</li>
+                        </ul>
+
+                        <p>Google's <a href="https://web.dev/https/" class="external-link" target="_blank" rel="noopener noreferrer">HTTPS guide on web.dev</a> provides comprehensive migration advice.</p>
+
+                        <h2>Mobile-First Indexing</h2>
+
+                        <p>Google predominantly uses the mobile version of your site for indexing and ranking. This shift, known as mobile-first indexing, means your mobile site's content and structure determine your search performance.</p>
+
+                        <p>Key considerations for mobile-first indexing:</p>
+
+                        <ul>
+                            <li>Ensure mobile content is equivalent to desktop content.</li>
+                            <li>Make sure structured data is present on mobile pages.</li>
+                            <li>Use the same meta tags and title tags on both versions.</li>
+                            <li>Test your mobile site using <a href="https://search.google.com/test/mobile-friendly" class="external-link" target="_blank" rel="noopener noreferrer">Google's mobile-friendly test</a>.</li>
+                        </ul>
+
+                        <p>If you're using a separate mobile subdomain (like m.example.com), it's worth migrating to a responsive design. It's simpler to manage and Google recommends it.</p>
+
+                        <h2>Error Management and Monitoring</h2>
+
+                        <p>Technical SEO isn't a one-time task. You need to regularly monitor for issues.</p>
+
+                        <p>Watch these key metrics in Google Search Console:</p>
+
+                        <ul>
+                            <li><strong>Page indexing</strong> to ensure all important pages are in Google's index.</li>
+                            <li><strong>Crawl errors</strong> to identify broken links, 404s, and server issues.</li>
+                            <li><strong>Core Web Vitals</strong> to track page experience metrics.</li>
+                            <li><strong>Sitemap status</strong> to confirm your sitemap is processed correctly.</li>
+                            <li><strong>Coverage report</strong> to see which pages are excluded and why.</li>
+                        </ul>
+
+                        <p>For a deeper understanding of how on-page elements work alongside technical SEO, check out our <a href="https://websurfseocompany.vercel.app/on-page-seo-guide"><strong>complete guide to on-page SEO</strong></a>.</p>
+
+                        <p>A robust technical foundation is non-negotiable. Crawl barriers, indexing failures, and redirect issues will undermine any content strategy.</p>
+
+                        <p>If you're serious about fixing these issues and building a site that ranks, working with an <a href="https://websurfseocompany.vercel.app/" class="external-link"><strong>experienced SEO company in Lagos</strong></a> can help you identify and resolve technical problems that are holding your site back.</p>
+
+                    </div>
+
+                    <!-- ===== AUTHOR BIO ===== -->
+                    <div class="author-bio">
+                        <div class="avatar">WS</div>
+                        <div class="bio-text">
+                            <strong>The WebSurf Team</strong><br />
+                            WebSurf is the premier SEO company in Lagos, dedicated to turning search rankings into real revenue. We combine technical SEO audits, strategic keyword research, and ethical link building to deliver first-page Google rankings.
+                        </div>
+                    </div>
+
+                    <!-- ===== RELATED POSTS ===== -->
+                    <section class="related-posts">
+                        <h3>📚 You Might Also Like</h3>
+                        <div class="related-grid">
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</a></h4>
+                                <p class="rel-excerpt">Learn the fundamentals of search engine optimization and why it matters for your business.</p>
+                                <a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></h4>
+                                <p class="rel-excerpt">Master the art of optimizing individual pages to rank higher and attract the right visitors.</p>
+                                <a href="https://websurfseocompany.vercel.app/on-page-seo-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/off-page-seo-guide">What Is Off-Page SEO? A Guide to Building Authority</a></h4>
+                                <p class="rel-excerpt">Discover how off-page signals, particularly backlinks, build your site's reputation and rankings.</p>
+                                <a href="https://websurfseocompany.vercel.app/off-page-seo-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+
+            </article>
+
+            <aside class="sidebar">
+
+                <div class="sidebar-widget">
+                    <h4>📂 Categories</h4>
+                    <ul class="categories-list">
+                        <li><a href="#">SEO Fundamentals <span>1</span></a></li>
+                        <li><a href="#">Keyword Research <span>1</span></a></li>
+                        <li><a href="#">Technical SEO <span>1</span></a></li>
+                        <li><a href="#">On-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Off-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Link Building <span>1</span></a></li>
+                        <li><a href="#">Local SEO <span>1</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h4>🕐 Recent Posts</h4>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</a></div>
+                        <span class="recent-date">June 14, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026">How to Do Keyword Research in 2026: 6 Ways + Framework</a></div>
+                        <span class="recent-date">June 15, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></div>
+                        <span class="recent-date">June 12, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/off-page-seo-guide">What Is Off-Page SEO? A Guide to Building Authority</a></div>
+                        <span class="recent-date">June 11, 2026</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget cta-widget">
+                    <h4>🚀 Get Your Free SEO Audit</h4>
+                    <p>Identify what's holding your site back. No obligation. Delivered within 48 hours.</p>
+                    <a href="contact.html" class="btn-cta">Request Your Free Audit →</a>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 <strong>WebSurf</strong> — The No. 1 SEO Company in Lagos. All rights reserved.</p>
+            <p style="margin-top: 6px; font-size: clamp(11px, 1vw, 13px);">
+                <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="contact.html">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

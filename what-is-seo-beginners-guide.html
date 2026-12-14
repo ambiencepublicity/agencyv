@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What is SEO? A Complete Beginner's Guide - WebSurf</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            background: #0f172a;
+            padding: 24px 0 20px;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        .site-header .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .post-title-header {
+            color: #e2e8f0;
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            max-width: 900px;
+            line-height: 1.3;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb-section {
+            background: #ffffff;
+            padding: 14px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breadcrumb {
+            color: #64748b;
+            font-size: 14px;
+        }
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: #475569;
+        }
+
+        /* ===== BLOG WRAPPER ===== */
+        .blog-wrapper {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            padding: 40px 0 60px;
+        }
+
+        /* ===== MAIN CONTENT - WHITE CONTAINER ===== */
+        .post-container {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 40px 48px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .post-meta {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .post-meta .category-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .post-title {
+            font-size: 40px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .post-featured-image {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 16px 0 28px;
+            background: #e2e8f0;
+        }
+
+        .post-body {
+            font-size: 17px;
+        }
+
+        .post-body h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 40px 0 16px;
+            color: #0f172a;
+        }
+        .post-body h3 {
+            font-size: 21px;
+            font-weight: 600;
+            margin: 28px 0 12px;
+            color: #1e293b;
+        }
+        .post-body p {
+            margin-bottom: 18px;
+            color: #334155;
+        }
+        .post-body ul,
+        .post-body ol {
+            margin: 0 0 20px 24px;
+            color: #334155;
+        }
+        .post-body li {
+            margin-bottom: 8px;
+        }
+        .post-body code {
+            background: #eef2f6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #2563eb;
+            padding: 20px 24px;
+            border-radius: 0 8px 8px 0;
+            margin: 28px 0;
+        }
+        .highlight-box ul {
+            margin: 8px 0 0 20px;
+        }
+        .highlight-box strong {
+            color: #0f172a;
+        }
+
+        .external-link {
+            color: #2563eb;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .external-link:hover {
+            color: #1d4ed8;
+        }
+
+        /* ===== RELATED POSTS ===== */
+        .related-posts {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 2px solid #e2e8f0;
+        }
+        .related-posts h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .related-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 18px 20px 22px;
+            border: 1px solid #eef2f6;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        .related-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border-color: #dbeafe;
+        }
+        .related-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+        .related-card h4 a {
+            color: #0f172a;
+            text-decoration: none;
+        }
+        .related-card h4 a:hover {
+            color: #2563eb;
+        }
+        .related-card .rel-excerpt {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+        .related-card .read-more-link {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .related-card .read-more-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== AUTHOR BIO ===== */
+        .author-bio {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            background: #f8fafc;
+            padding: 20px 24px;
+            border-radius: 10px;
+            margin-top: 40px;
+            border: 1px solid #eef2f6;
+        }
+        .author-bio .avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .author-bio .bio-text {
+            font-size: 15px;
+            color: #334155;
+        }
+        .author-bio .bio-text strong {
+            color: #0f172a;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .sidebar-widget {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #eef2f6;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .sidebar-widget h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+
+        /* Categories */
+        .categories-list {
+            list-style: none;
+        }
+        .categories-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .categories-list li:last-child {
+            border-bottom: none;
+        }
+        .categories-list a {
+            color: #334155;
+            text-decoration: none;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .categories-list a:hover {
+            color: #2563eb;
+        }
+
+        /* Recent Posts */
+        .recent-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+        .recent-item .recent-title {
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+        .recent-item .recent-title a {
+            color: #0f172a;
+            text-decoration: none;
+        }
+        .recent-item .recent-title a:hover {
+            color: #2563eb;
+        }
+        .recent-item .recent-date {
+            font-size: 13px;
+            color: #94a3b8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* CTA Widget */
+        .cta-widget {
+            background: #0f172a;
+            color: #fff;
+            border: none;
+        }
+        .cta-widget h4 {
+            color: #fff;
+        }
+        .cta-widget p {
+            color: #cbd5e1;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+        .btn-cta {
+            display: inline-block;
+            background: #2563eb;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .btn-cta:hover {
+            background: #1d4ed8;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 32px 0;
+            border-top: 3px solid #2563eb;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        .site-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            color: #fff;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .blog-wrapper {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 28px;
+            }
+            .post-title-header {
+                font-size: 18px;
+            }
+            .post-title {
+                font-size: 30px;
+            }
+            .post-container {
+                padding: 28px 24px;
+            }
+            .author-bio {
+                flex-direction: column;
+                text-align: center;
+            }
+            .post-body {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 14px;
+            }
+            .blog-wrapper {
+                padding: 24px 0 40px;
+                gap: 28px;
+            }
+            .post-container {
+                padding: 20px 16px;
+                border-radius: 10px;
+            }
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+            .post-featured-image {
+                aspect-ratio: 16/10;
+                margin: 12px 0 20px;
+            }
+            .post-title {
+                font-size: 26px;
+                line-height: 1.2;
+                margin-bottom: 14px;
+            }
+            .post-body {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+            .post-body h2 {
+                font-size: 20px;
+                margin: 30px 0 12px;
+            }
+            .post-body h3 {
+                font-size: 17px;
+                margin: 22px 0 10px;
+            }
+            .post-body p {
+                margin-bottom: 14px;
+            }
+            .post-body ul,
+            .post-body ol {
+                margin: 0 0 16px 18px;
+            }
+            .post-body code {
+                font-size: 14px;
+                padding: 1px 6px;
+            }
+            .post-meta {
+                font-size: 13px;
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+            .sidebar-widget {
+                padding: 18px;
+            }
+            .highlight-box {
+                padding: 16px 18px;
+                margin: 20px 0;
+            }
+            .author-bio {
+                padding: 16px 18px;
+                flex-direction: column;
+                text-align: center;
+            }
+            .author-bio .avatar {
+                width: 52px;
+                height: 52px;
+                font-size: 20px;
+            }
+            .breadcrumb {
+                font-size: 13px;
+            }
+            .breadcrumb-section {
+                padding: 10px 0;
+            }
+            .site-header {
+                padding: 18px 0 14px;
+            }
+            .post-title-header {
+                font-size: 16px;
+            }
+            .related-posts {
+                margin-top: 36px;
+                padding-top: 24px;
+            }
+            .related-posts h3 {
+                font-size: 19px;
+            }
+            .related-card {
+                padding: 14px 16px 18px;
+            }
+            .cta-widget p {
+                font-size: 14px;
+            }
+            .btn-cta {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            .site-footer {
+                padding: 24px 0;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 10px;
+            }
+            .post-container {
+                padding: 16px 12px;
+            }
+            .post-title {
+                font-size: 22px;
+            }
+            .post-body {
+                font-size: 14px;
+            }
+            .post-body h2 {
+                font-size: 18px;
+            }
+            .post-body h3 {
+                font-size: 16px;
+            }
+            .post-title-header {
+                font-size: 14px;
+            }
+            .logo {
+                font-size: 24px;
+            }
+            .post-meta {
+                font-size: 12px;
+                gap: 8px;
+            }
+            .post-meta .category-badge {
+                font-size: 11px;
+                padding: 1px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">Web<span>Surf</span></div>
+            <h1 class="post-title-header">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</h1>
+        </div>
+    </header>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="https://websurfseocompany.vercel.app">Home</a> / <a href="https://websurfseocompany.vercel.app/blog.html">Blog</a> / <span>What is SEO? A Complete Beginner's Guide to Search Engine Optimization</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== BLOG PAGE ===== -->
+    <main class="container">
+        <div class="blog-wrapper">
+
+            <!-- ===== LEFT COLUMN: POST ===== -->
+            <article>
+
+                <!-- White Container -->
+                <div class="post-container">
+
+                    <!-- Post Meta -->
+                    <div class="post-meta">
+                        <span class="category-badge">SEO Fundamentals</span>
+                        <span>📅 June 14, 2026</span>
+                        <span>⏱ 9 min read</span>
+                    </div>
+
+                    <!-- Post Title -->
+                    <h1 class="post-title">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</h1>
+
+                    <!-- Featured Image -->
+                    <img class="post-featured-image" src="https://images.unsplash.com/photo-1432888622747-4eb9a8f2a293?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="SEO concept illustration">
+
+                    <!-- Post Body -->
+                    <div class="post-body">
+
+                        <p>You've built a website, but nobody seems to find it. Sound familiar? That's where search engine optimization, or SEO, comes in. This guide walks you through what SEO is, how it works, and why it matters for your business.</p>
+
+                        <h2>What Is SEO?</h2>
+
+                        <p>SEO stands for search engine optimization. It's the practice of improving your website so that it appears higher in search results when people look for topics related to your business. The goal isn't to trick Google's algorithms. It's to make your content genuinely useful, clear, and easy for search engines and AI systems to find and understand.</p>
+
+                        <p>When you search for something on Google, you're not searching the live web. You're searching Google's index—a massive database of pages its crawlers have discovered and stored. SEO helps ensure your pages make it into that index and rank well for relevant queries.</p>
+
+                        <h2>Why SEO Matters for Your Business</h2>
+
+                        <p>Google processes roughly 8.3 billion searches per day. That's a lot of people looking for answers, products, and services. The businesses that show up in those results capture attention and revenue. Here's why SEO should be a priority:</p>
+
+                        <div class="highlight-box">
+                            <strong>🔍 Search is intent-driven</strong>
+                            <p style="margin-top: 8px;">Unlike social media, where you're interrupting someone's scroll, search connects you with people already looking for what you offer. Searchers are further along in their decision-making, making them more likely to convert.</p>
+                        </div>
+
+                        <p><strong>SEO builds lasting visibility.</strong> Paid ads stop working the moment you stop paying. Organic search traffic, on the other hand, compounds over time. A well-optimized page can keep bringing visitors month after month without ongoing ad spend.</p>
+
+                        <p><strong>It's about more than clicks.</strong> Your content might also appear in AI-generated answers, featured snippets, or voice search results. Even when users don't click through, appearing as a trusted source builds brand awareness and credibility.</p>
+
+                        <h2>Organic vs. Paid Search: What's the Difference?</h2>
+
+                        <p>Search results pages are divided into two main sections: organic and paid.</p>
+
+                        <p><strong>Organic results</strong> are unpaid. Google ranks them based on hundreds of factors, including relevance, authority, and usefulness. Ranking organically signals to users that your content is trustworthy and authoritative.</p>
+
+                        <p><strong>Paid results</strong> (often called PPC or pay-per-click) are ads that appear above or below organic listings. You pay for each click, and visibility stops when your budget runs out.</p>
+
+                        <p>SEO focuses exclusively on earning organic visibility. While paid search can deliver quick results, SEO builds a foundation that works for you long-term. They often complement each other, but if you're looking for sustainable growth, SEO is essential.</p>
+
+                        <h2>How Search Engines Work: Crawling, Indexing, and Ranking</h2>
+
+                        <p>Search engines like Google follow a three-step process:</p>
+
+                        <ol>
+                            <li><strong>Crawling:</strong> Automated bots (spiders) scour the web, following links to discover new and updated pages.</li>
+                            <li><strong>Indexing:</strong> Google analyzes each page and, if it meets quality standards, stores it in a massive database called the index.</li>
+                            <li><strong>Ranking:</strong> When someone searches, Google's algorithm pulls from the index and orders results based on relevance, authority, and usefulness.</li>
+                        </ol>
+
+                        <p>Google doesn't share its exact ranking formula, but we know the most important factors include:</p>
+
+                        <ul>
+                            <li><strong>Relevance:</strong> How well your content matches the search query.</li>
+                            <li><strong>Authority:</strong> Measured largely through backlinks from other reputable sites.</li>
+                            <li><strong>Usefulness:</strong> Whether your content actually helps the person searching.</li>
+                            <li><strong>Technical health:</strong> Site speed, mobile-friendliness, and security.</li>
+                        </ul>
+
+                        <p>If you're serious about improving your visibility, working with a <a href="https://websurfseocompany.vercel.app/" class="external-link"><strong>professional SEO company in Lagos</strong></a> can help you navigate these technical complexities.</p>
+
+                        <h2>The Three Pillars of SEO</h2>
+
+                        <p>Search engine optimization falls into three main categories. Each plays a distinct role in helping your site rank.</p>
+
+                        <h3>1. Technical SEO</h3>
+
+                        <p>Technical SEO focuses on the behind-the-scenes elements that help search engines find, crawl, and understand your site. Think of it as making sure your shop's doors are unlocked and the lights are on.</p>
+
+                        <p>Key technical factors include:</p>
+
+                        <ul>
+                            <li>Page speed and load times</li>
+                            <li>Mobile-friendliness</li>
+                            <li>SSL/HTTPS security</li>
+                            <li>Structured data (schema markup)</li>
+                            <li>XML sitemaps and robots.txt</li>
+                            <li>Fixing broken links and crawl errors</li>
+                        </ul>
+
+                        <h3>2. On-Page SEO</h3>
+
+                        <p>On-page SEO covers everything you do directly on your pages to improve rankings. This includes both content and the HTML elements that surround it.</p>
+
+                        <ul>
+                            <li><strong>Content quality:</strong> Writing helpful, detailed content that satisfies search intent</li>
+                            <li><strong>Keyword optimization:</strong> Using target keywords naturally in titles, headings, and body copy</li>
+                            <li><strong>Title tags and meta descriptions:</strong> Crafting compelling, keyword-rich summaries</li>
+                            <li><strong>Headings (H1, H2, H3):</strong> Structuring content so users and search engines can scan it easily</li>
+                            <li><strong>Internal linking:</strong> Connecting related pages on your site to distribute authority and improve navigation</li>
+                        </ul>
+
+                        <p>If you're new to on-page optimization, you'll find our detailed <a href="https://websurfseocompany.vercel.app/on-page-seo-guide"><strong>guide to on-page SEO</strong></a> helpful for mastering these elements.</p>
+
+                        <h3>3. Off-Page SEO</h3>
+
+                        <p>Off-page SEO happens outside your website. It's about building your site's reputation and authority through external signals.</p>
+
+                        <ul>
+                            <li><strong>Link building:</strong> Earning backlinks from high-quality, relevant websites</li>
+                            <li><strong>Social media presence:</strong> Engaging your audience and amplifying your content</li>
+                            <li><strong>Brand mentions:</strong> Getting cited across the web, even without a direct link</li>
+                            <li><strong>Local SEO:</strong> Managing your Google Business Profile and local citations</li>
+                        </ul>
+
+                        <p>Learn more about building authority in our <a href="https://websurfseocompany.vercel.app/off-page-seo-guide"><strong>complete guide to off-page SEO</strong></a>.</p>
+
+                        <h2>SEO and AI: What's Changing?</h2>
+
+                        <p>With AI-powered search (like Google's AI Overviews and ChatGPT) reshaping how people find information, SEO is evolving. But the fundamentals remain the same. Some marketers treat GEO (Generative Engine Optimization) as a new discipline, but the core principles still apply.</p>
+
+                        <p>For businesses, the takeaway is clear: create content that's genuinely helpful and authoritative. That's what both traditional search engines and AI systems reward.</p>
+
+                        <p>Understanding <a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026"><strong>how to find the right keywords</strong></a> is just as important today as it was a decade ago—maybe even more so.</p>
+
+                        <h2>Getting Started with SEO</h2>
+
+                        <p>SEO can feel overwhelming, but you don't need to do everything at once. Here's a simple path to begin:</p>
+
+                        <ol>
+                            <li><strong>Do keyword research</strong> to understand what your audience is searching for.</li>
+                            <li><strong>Create high-quality content</strong> that matches search intent and offers something better than what's already ranking.</li>
+                            <li><strong>Optimize on-page elements</strong> like titles, headings, and meta descriptions.</li>
+                            <li><strong>Fix technical issues</strong> that prevent Google from crawling and indexing your site.</li>
+                            <li><strong>Earn backlinks</strong> from other relevant websites over time.</li>
+                        </ol>
+
+                        <p>SEO is a long game. Unlike paid ads, results don't appear overnight. But the payoff—sustainable, compounding traffic—is worth the investment. The foundations you lay today will keep working for you years from now.</p>
+
+                        <p>If you'd like expert guidance, consider working with an experienced team that understands both the global search landscape and the local market.</p>
+
+                    </div>
+
+                    <!-- ===== AUTHOR BIO ===== -->
+                    <div class="author-bio">
+                        <div class="avatar">WS</div>
+                        <div class="bio-text">
+                            <strong>The WebSurf Team</strong><br>
+                            WebSurf is the premier SEO company in Lagos, dedicated to turning search rankings into real revenue. We combine technical SEO audits, strategic keyword research, and ethical link building to deliver first-page Google rankings.
+                        </div>
+                    </div>
+
+                    <!-- ===== RELATED POSTS ===== -->
+                    <section class="related-posts">
+                        <h3>📚 You Might Also Like</h3>
+                        <div class="related-grid">
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026">How to Do Keyword Research in 2026: 6 Ways + Framework</a></h4>
+                                <p class="rel-excerpt">Learn how to find the keywords your audience is actually searching for and build a strategy around them.</p>
+                                <a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></h4>
+                                <p class="rel-excerpt">Master the art of optimizing individual pages to rank higher and attract the right visitors.</p>
+                                <a href="https://websurfseocompany.vercel.app/on-page-seo-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/off-page-seo-guide">What Is Off-Page SEO? A Guide to Building Authority</a></h4>
+                                <p class="rel-excerpt">Discover how off-page signals, particularly backlinks, build your site's reputation and rankings.</p>
+                                <a href="https://websurfseocompany.vercel.app/off-page-seo-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+                <!-- End White Container -->
+
+            </article>
+
+            <!-- ===== SIDEBAR ===== -->
+            <aside class="sidebar">
+
+                <!-- Categories -->
+                <div class="sidebar-widget">
+                    <h4>📂 Categories</h4>
+                    <ul class="categories-list">
+                        <li><a href="#">SEO Fundamentals <span>1</span></a></li>
+                        <li><a href="#">Technical SEO <span>1</span></a></li>
+                        <li><a href="#">On-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Off-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Link Building <span>1</span></a></li>
+                        <li><a href="#">Local SEO <span>1</span></a></li>
+                        <li><a href="#">SEO Strategy <span>1</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Recent Posts -->
+                <div class="sidebar-widget">
+                    <h4>🕐 Recent Posts</h4>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026">How to Do Keyword Research in 2026: 6 Ways + Framework</a></div>
+                        <span class="recent-date">June 14, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/technical-seo-basics-guide">Technical SEO Basics: Best Practices for Crawling &amp; Indexing</a></div>
+                        <span class="recent-date">June 13, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></div>
+                        <span class="recent-date">June 12, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/off-page-seo-guide">What Is Off-Page SEO? A Guide to Building Authority</a></div>
+                        <span class="recent-date">June 11, 2026</span>
+                    </div>
+                </div>
+
+                <!-- CTA Widget -->
+                <div class="sidebar-widget cta-widget">
+                    <h4>🚀 Get Your Free SEO Audit</h4>
+                    <p>Identify what's holding your site back. No obligation. Delivered within 48 hours.</p>
+                    <a href="contact.html" class="btn-cta">Request Your Free Audit →</a>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 <strong>WebSurf</strong> — The No. 1 SEO Company in Lagos. All rights reserved.</p>
+            <p style="margin-top: 6px; font-size: 13px;">
+                <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="contact.html">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

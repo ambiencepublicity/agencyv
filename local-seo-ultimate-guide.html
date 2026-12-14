@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Ultimate Guide to Local SEO: How to Dominate Local Search - WebSurf</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            background: #0f172a;
+            padding: 20px 0 16px;
+            border-bottom: 3px solid #2563eb;
+            width: 100%;
+        }
+
+        .site-header .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 0 16px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: clamp(22px, 5vw, 34px);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .post-title-header {
+            color: #e2e8f0;
+            font-size: clamp(14px, 2.5vw, 22px);
+            font-weight: 600;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.3;
+            padding: 0 8px;
+        }
+
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb-section {
+            background: #fff;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .breadcrumb-section .container {
+            padding: 0 16px;
+        }
+
+        .breadcrumb {
+            color: #64748b;
+            font-size: clamp(12px, 1.5vw, 14px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: #475569;
+        }
+
+        /* ===== BLOG WRAPPER ===== */
+        .blog-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            padding: 24px 0 40px;
+            width: 100%;
+        }
+
+        article,
+        aside {
+            min-width: 0;
+        }
+
+        /* ===== POST CONTAINER ===== */
+        .post-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: clamp(16px, 3vw, 40px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .post-meta {
+            font-size: clamp(12px, 1.2vw, 14px);
+            color: #64748b;
+            margin-bottom: 10px;
+            display: flex;
+            gap: clamp(8px, 1.5vw, 16px);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .post-meta .category-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: clamp(10px, 1vw, 12px);
+        }
+
+        .post-title {
+            font-size: clamp(22px, 4.5vw, 40px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: #0f172a;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body {
+            font-size: clamp(15px, 1.4vw, 17px);
+            width: 100%;
+            overflow-wrap: break-word;
+        }
+
+        .post-body h2 {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            margin: 32px 0 12px;
+            color: #0f172a;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body h3 {
+            font-size: clamp(17px, 2vw, 21px);
+            font-weight: 600;
+            margin: 22px 0 10px;
+            color: #1e293b;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body p {
+            margin-bottom: 16px;
+            color: #334155;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body ul,
+        .post-body ol {
+            margin: 0 0 16px 20px;
+            color: #334155;
+            padding-left: 4px;
+        }
+
+        .post-body li {
+            margin-bottom: 6px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body code {
+            background: #eef2f6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: clamp(13px, 1vw, 15px);
+            color: #1e293b;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .post-body pre {
+            background: #eef2f6;
+            padding: 12px 16px;
+            border-radius: 6px;
+            overflow-x: auto;
+            max-width: 100%;
+            width: 100%;
+            display: block;
+            margin: 16px 0;
+            font-size: clamp(13px, 1vw, 15px);
+        }
+
+        .post-body pre code {
+            background: transparent;
+            padding: 0;
+            font-size: inherit;
+            white-space: pre;
+            word-wrap: normal;
+            overflow-wrap: normal;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #2563eb;
+            padding: clamp(14px, 2vw, 22px);
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .highlight-box ul {
+            margin: 6px 0 0 18px;
+            padding-left: 4px;
+        }
+
+        .highlight-box strong {
+            color: #0f172a;
+        }
+
+        .external-link {
+            color: #2563eb;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+        }
+        .external-link:hover {
+            color: #1d4ed8;
+        }
+
+        /* ===== RELATED POSTS ===== */
+        .related-posts {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 2px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .related-posts h3 {
+            font-size: clamp(18px, 2.5vw, 22px);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .related-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 16px 18px 20px;
+            border: 1px solid #eef2f6;
+            transition: box-shadow 0.2s, border-color 0.2s;
+            width: 100%;
+        }
+
+        .related-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            border-color: #dbeafe;
+        }
+
+        .related-card h4 {
+            font-size: clamp(14px, 1.4vw, 16px);
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .related-card h4 a {
+            color: #0f172a;
+            text-decoration: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .related-card h4 a:hover {
+            color: #2563eb;
+        }
+
+        .related-card .rel-excerpt {
+            font-size: clamp(13px, 1.1vw, 14px);
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .related-card .read-more-link {
+            display: inline-block;
+            font-size: clamp(13px, 1vw, 14px);
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .related-card .read-more-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== AUTHOR BIO ===== */
+        .author-bio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            background: #f8fafc;
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin-top: 32px;
+            border: 1px solid #eef2f6;
+            text-align: center;
+            width: 100%;
+        }
+
+        .author-bio .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .author-bio .bio-text {
+            font-size: clamp(13px, 1.2vw, 15px);
+            color: #334155;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .author-bio .bio-text strong {
+            color: #0f172a;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .sidebar-widget {
+            background: #fff;
+            border-radius: 12px;
+            padding: clamp(16px, 2.5vw, 24px);
+            border: 1px solid #eef2f6;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            width: 100%;
+        }
+
+        .sidebar-widget h4 {
+            font-size: clamp(16px, 1.8vw, 18px);
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .categories-list {
+            list-style: none;
+            width: 100%;
+        }
+
+        .categories-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .categories-list li:last-child {
+            border-bottom: none;
+        }
+
+        .categories-list a {
+            color: #334155;
+            text-decoration: none;
+            font-size: clamp(13px, 1.1vw, 15px);
+            display: flex;
+            justify-content: space-between;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .categories-list a:hover {
+            color: #2563eb;
+        }
+
+        .recent-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item .recent-title {
+            font-size: clamp(13px, 1.1vw, 15px);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .recent-item .recent-title a {
+            color: #0f172a;
+            text-decoration: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .recent-item .recent-title a:hover {
+            color: #2563eb;
+        }
+
+        .recent-item .recent-date {
+            font-size: clamp(11px, 1vw, 13px);
+            color: #94a3b8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .cta-widget {
+            background: #0f172a;
+            color: #fff;
+            border: none;
+        }
+
+        .cta-widget h4 {
+            color: #fff;
+        }
+
+        .cta-widget p {
+            color: #cbd5e1;
+            font-size: clamp(13px, 1.1vw, 15px);
+            margin-bottom: 16px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .btn-cta {
+            display: block;
+            background: #2563eb;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+            transition: background 0.2s;
+            font-size: clamp(13px, 1vw, 14px);
+        }
+
+        .btn-cta:hover {
+            background: #1d4ed8;
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 24px 0;
+            border-top: 3px solid #2563eb;
+            text-align: center;
+            font-size: clamp(12px, 1.2vw, 14px);
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .site-footer .container {
+            padding: 0 16px;
+        }
+
+        .site-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            color: #fff;
+        }
+
+        /* ============================================================
+                   RESPONSIVE BREAKPOINTS
+                   ============================================================ */
+
+        @media (min-width: 769px) {
+            .blog-wrapper {
+                grid-template-columns: 2fr 1fr;
+                gap: 32px;
+                padding: 32px 0 48px;
+            }
+
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .author-bio {
+                flex-direction: row;
+                text-align: left;
+            }
+
+            .post-container {
+                padding: 32px 36px;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .related-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .post-container {
+                padding: 40px 48px;
+            }
+
+            .blog-wrapper {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .post-container {
+                padding: 14px 12px;
+                border-radius: 8px;
+            }
+
+            .post-title {
+                font-size: 20px;
+            }
+
+            .post-body {
+                font-size: 14px;
+            }
+
+            .post-body h2 {
+                font-size: 18px;
+            }
+
+            .post-body h3 {
+                font-size: 16px;
+            }
+
+            .post-body ul,
+            .post-body ol {
+                margin: 0 0 14px 16px;
+            }
+
+            .highlight-box {
+                padding: 12px 14px;
+            }
+
+            .sidebar-widget {
+                padding: 14px 12px;
+            }
+
+            .related-card {
+                padding: 12px 14px 16px;
+            }
+
+            .author-bio {
+                padding: 14px 14px;
+            }
+
+            .author-bio .avatar {
+                width: 44px;
+                height: 44px;
+                font-size: 16px;
+            }
+
+            .btn-cta {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .post-title-header {
+                font-size: 13px;
+            }
+
+            .post-meta {
+                font-size: 11px;
+                gap: 6px;
+            }
+
+            .post-meta .category-badge {
+                font-size: 10px;
+                padding: 1px 8px;
+            }
+
+            .breadcrumb {
+                font-size: 11px;
+            }
+        }
+
+        img,
+        iframe,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a,
+        p,
+        li,
+        h1,
+        h2,
+        h3,
+        h4,
+        span {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">Web<span>Surf</span></div>
+            <h1 class="post-title-header">The Ultimate Guide to Local SEO: How to Dominate Local Search</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="https://websurfseocompany.vercel.app">Home</a> / <a href="https://websurfseocompany.vercel.app/blog.html">Blog</a> / <span>The Ultimate Guide to Local SEO: How to Dominate Local Search</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="blog-wrapper">
+
+            <article>
+
+                <div class="post-container">
+
+                    <div class="post-meta">
+                        <span class="category-badge">Local SEO</span>
+                        <span>📅 June 20, 2026</span>
+                        <span>⏱ 9 min read</span>
+                    </div>
+
+                    <h1 class="post-title">The Ultimate Guide to Local SEO: How to Dominate Local Search</h1>
+
+                    <div class="post-body">
+
+                        <p>When someone searches for a service in your area, do they find your business or your competitor's? Local SEO determines the answer. It's the practice of optimising your online presence to attract more business from relevant local searches.</p>
+
+                        <p>Local search is different from general search. Google considers location signals, proximity, and local relevance when ranking results. The businesses that understand this get the customers.</p>
+
+                        <p>This guide covers everything you need to know about local SEO, from Google Business Profile optimisation to building local citations.</p>
+
+                        <h2>Why Local SEO Matters</h2>
+
+                        <p>Local SEO is essential for businesses that serve specific geographic areas. Here's why it deserves your attention:</p>
+
+                        <ul>
+                            <li><strong>High conversion rates:</strong> Local searches have strong intent. People searching for services nearby are often ready to buy.</li>
+                            <li><strong>Mobile dominance:</strong> Most local searches happen on mobile devices, where proximity matters.</li>
+                            <li><strong>Competitive advantage:</strong> Many local businesses neglect SEO, creating opportunities for those who do it well.</li>
+                            <li><strong>Google's local pack:</strong> The map pack appears before organic results for local searches, offering prime visibility.</li>
+                        </ul>
+
+                        <p>If you're new to SEO, start with our <a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide"><strong>beginner's guide to SEO</strong></a> to understand the fundamentals before diving into local specifics.</p>
+
+                        <h2>Google Business Profile Optimisation</h2>
+
+                        <p>Your Google Business Profile is the most important asset for local SEO. It's what appears in Google Maps and the local pack.</p>
+
+                        <h3>Claim and Verify Your Profile</h3>
+
+                        <p>The first step is claiming your profile. Search for your business on Google, click "Claim this business," and follow the verification process. Verification is typically done by postcard, phone, or email.</p>
+
+                        <h3>Complete Every Section</h3>
+
+                        <p>Google rewards complete profiles. Fill in every section thoroughly:</p>
+
+                        <ul>
+                            <li><strong>Business name:</strong> Use your exact business name.</li>
+                            <li><strong>Address:</strong> Ensure it matches your physical location.</li>
+                            <li><strong>Phone number:</strong> Use a local number with area code.</li>
+                            <li><strong>Website:</strong> Link to your website.</li>
+                            <li><strong>Categories:</strong> Choose the most accurate primary category and add secondary categories.</li>
+                            <li><strong>Hours:</strong> Include opening hours, including special hours for holidays.</li>
+                            <li><strong>Description:</strong> Write a compelling description that includes relevant keywords.</li>
+                            <li><strong>Attributes:</strong> Add attributes like "wheelchair accessible" or "free Wi-Fi."</li>
+                            <li><strong>Photos:</strong> Upload high-quality photos of your location, products, and team.</li>
+                        </ul>
+
+                        <div class="highlight-box">
+                            <strong>📌 Pro Tip</strong>
+                            <p style="margin-top: 6px;">Businesses with complete profiles and high-quality photos get more clicks and calls. Google also ranks them higher in local results.</p>
+                        </div>
+
+                        <h3>Collect and Respond to Reviews</h3>
+
+                        <p>Reviews are a major ranking factor in local SEO. They also build trust with potential customers.</p>
+
+                        <p>Best practices:</p>
+
+                        <ul>
+                            <li>Ask satisfied customers to leave reviews.</li>
+                            <li>Respond to every review—positive and negative.</li>
+                            <li>Address negative reviews professionally and offer solutions.</li>
+                            <li>Don't incentivise or fake reviews (it violates Google's policies).</li>
+                            <li>Thank customers for positive feedback.</li>
+                        </ul>
+
+                        <h3>Post Regularly</h3>
+
+                        <p>Google Business Profile posts appear in search results and Google Maps. They keep your profile active and signal relevance.</p>
+
+                        <p>Types of posts:</p>
+
+                        <ul>
+                            <li>New products or services</li>
+                            <li>Special offers and promotions</li>
+                            <li>Events or workshops</li>
+                            <li>Company news or updates</li>
+                            <li>Blog content or resources</li>
+                        </ul>
+
+                        <h2>Local Keyword Research</h2>
+
+                        <p>Local SEO requires a different approach to keywords. You're not just targeting the service—you're targeting the service plus the location.</p>
+
+                        <p>Types of local keywords to target:</p>
+
+                        <ul>
+                            <li><strong>City + service:</strong> "plumber in Ikeja"</li>
+                            <li><strong>Neighbourhood + service:</strong> "restaurant in Lekki Phase 1"</li>
+                            <li><strong>Area + service:</strong> "SEO services in Lagos"</li>
+                            <li><strong>Service + location modifier:</strong> "best bakery near me"</li>
+                        </ul>
+
+                        <p>Use tools like Google's Keyword Planner, Ahrefs, or Semrush to find local keywords with search volume.</p>
+
+                        <p>If you're looking to optimise your on-page content for local terms, check out our <a href="https://websurfseocompany.vercel.app/on-page-seo-guide"><strong>guide to on-page SEO</strong></a>.</p>
+
+                        <h2>Local Content Creation</h2>
+
+                        <p>Content that addresses local topics signals relevance to search engines and attracts local visitors.</p>
+
+                        <p>Ideas for local content:</p>
+
+                        <ul>
+                            <li>Guides to local events or attractions</li>
+                            <li>Spotlights on local community initiatives</li>
+                            <li>Interviews with local leaders or customers</li>
+                            <li>Case studies featuring local clients</li>
+                            <li>News about your involvement in the community</li>
+                        </ul>
+
+                        <p>Create dedicated location pages if you serve multiple areas. Each page should have unique content, not duplicated from other location pages.</p>
+
+                        <h2>Local Citations and Directories</h2>
+
+                        <p>Local citations are mentions of your business name, address, and phone number (NAP) across the web. Consistent NAP information builds trust with search engines.</p>
+
+                        <p>Key local citation sources:</p>
+
+                        <ul>
+                            <li>Google Business Profile</li>
+                            <li>Bing Places</li>
+                            <li>Apple Maps</li>
+                            <li>Industry-specific directories</li>
+                            <li>Local chamber of commerce listings</li>
+                            <li>Yellow pages and local business directories</li>
+                        </ul>
+
+                        <p>Consistency is crucial. Your NAP must match exactly across all platforms. Even small discrepancies (like "St." vs "Street") can confuse search engines and hurt your rankings.</p>
+
+                        <p>To understand how off-page signals build authority, read our <a href="https://websurfseocompany.vercel.app/off-page-seo-guide"><strong>guide to off-page SEO</strong></a>.</p>
+
+                        <h2>Local Link Building</h2>
+
+                        <p>Backlinks from local sites carry extra weight in local search. They signal that your business is part of the community.</p>
+
+                        <p>Ways to earn local links:</p>
+
+                        <ul>
+                            <li>Sponsor local events or sports teams.</li>
+                            <li>Partner with local charities and nonprofits.</li>
+                            <li>Get listed in local business associations.</li>
+                            <li>Collaborate with other local businesses.</li>
+                            <li>Guest post on local blogs or news sites.</li>
+                            <li>Participate in community events.</li>
+                        </ul>
+
+                        <h2>Local Schema Markup</h2>
+
+                        <p>LocalBusiness schema markup helps search engines understand your location and services. It can lead to rich results in local search.</p>
+
+                        <p>Include information like:</p>
+
+                        <ul>
+                            <li>Business name</li>
+                            <li>Address</li>
+                            <li>Phone number</li>
+                            <li>Opening hours</li>
+                            <li>Service area</li>
+                            <li>Reviews and ratings</li>
+                        </ul>
+
+                        <h2>Google Maps Optimisation</h2>
+
+                        <p>Beyond your Google Business Profile, you can optimise for Google Maps specifically.</p>
+
+                        <p>Strategies:</p>
+
+                        <ul>
+                            <li>Ensure your address is accurate and complete.</li>
+                            <li>Add your business to Google Maps if it's not already listed.</li>
+                            <li>Encourage customers to leave reviews on your Maps listing.</li>
+                            <li>Add photos to your Maps listing.</li>
+                            <li>Check that your business location is correctly pinned on the map.</li>
+                        </ul>
+
+                        <h2>Mobile Optimisation for Local Search</h2>
+
+                        <p>Most local searches happen on mobile devices. Your site must work well on phones.</p>
+
+                        <p>Mobile best practices:</p>
+
+                        <ul>
+                            <li>Use responsive design.</li>
+                            <li>Ensure buttons and links are easy to tap.</li>
+                            <li>Keep contact information visible.</li>
+                            <li>Make phone numbers click-to-call.</li>
+                            <li>Optimise page speed for mobile networks.</li>
+                        </ul>
+
+                        <h2>Building a Sustainable Local SEO Strategy</h2>
+
+                        <p>Local SEO requires ongoing effort. Here's a framework to follow:</p>
+
+                        <ol>
+                            <li><strong>Claim and complete your Google Business Profile.</strong> This is your foundation.</li>
+                            <li><strong>Build consistent local citations.</strong> Ensure your NAP is correct everywhere.</li>
+                            <li><strong>Earn local reviews.</strong> Ask customers to leave feedback and respond to every review.</li>
+                            <li><strong>Create local content.</strong> Write about local topics and events.</li>
+                            <li><strong>Build local links.</strong> Partner with local organisations and businesses.</li>
+                            <li><strong>Monitor your performance.</strong> Use tools like Google Search Console and Google Business Profile insights.</li>
+                            <li><strong>Stay active.</strong> Regularly post updates, respond to questions, and engage with your community.</li>
+                        </ol>
+
+                        <p>Local SEO compounds over time. Every positive review, citation, and piece of local content builds your authority in your area. The sooner you start, the more visible you'll become.</p>
+
+                        <p>If you need professional help dominating local search in your area, working with a <a href="https://websurfseocompany.vercel.app/" class="external-link"><strong>Lagos SEO company</strong></a> that understands the local market can accelerate your results.</p>
+
+                    </div>
+
+                    <!-- ===== AUTHOR BIO ===== -->
+                    <div class="author-bio">
+                        <div class="avatar">WS</div>
+                        <div class="bio-text">
+                            <strong>The WebSurf Team</strong><br />
+                            WebSurf is the premier SEO company in Lagos, dedicated to turning search rankings into real revenue. We combine technical SEO audits, strategic keyword research, and ethical link building to deliver first-page Google rankings.
+                        </div>
+                    </div>
+
+                    <!-- ===== RELATED POSTS ===== -->
+                    <section class="related-posts">
+                        <h3>📚 You Might Also Like</h3>
+                        <div class="related-grid">
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</a></h4>
+                                <p class="rel-excerpt">Learn the fundamentals of search engine optimization and why it matters for your business.</p>
+                                <a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></h4>
+                                <p class="rel-excerpt">Master the art of optimizing individual pages to rank higher and attract the right visitors.</p>
+                                <a href="https://websurfseocompany.vercel.app/on-page-seo-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/off-page-seo-guide">What Is Off-Page SEO? A Guide to Building Authority</a></h4>
+                                <p class="rel-excerpt">Discover how off-page signals, particularly backlinks, build your site's reputation and rankings.</p>
+                                <a href="https://websurfseocompany.vercel.app/off-page-seo-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+
+            </article>
+
+            <aside class="sidebar">
+
+                <div class="sidebar-widget">
+                    <h4>📂 Categories</h4>
+                    <ul class="categories-list">
+                        <li><a href="#">SEO Fundamentals <span>1</span></a></li>
+                        <li><a href="#">Keyword Research <span>1</span></a></li>
+                        <li><a href="#">Technical SEO <span>1</span></a></li>
+                        <li><a href="#">On-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Off-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Ecommerce SEO <span>1</span></a></li>
+                        <li><a href="#">Local SEO <span>1</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h4>🕐 Recent Posts</h4>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</a></div>
+                        <span class="recent-date">June 14, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026">How to Do Keyword Research in 2026: 6 Ways + Framework</a></div>
+                        <span class="recent-date">June 15, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/technical-seo-basics-guide">Technical SEO Basics: Best Practices for Crawling &amp; Indexing</a></div>
+                        <span class="recent-date">June 16, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></div>
+                        <span class="recent-date">June 17, 2026</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget cta-widget">
+                    <h4>🚀 Get Your Free SEO Audit</h4>
+                    <p>Identify what's holding your site back. No obligation. Delivered within 48 hours.</p>
+                    <a href="contact.html" class="btn-cta">Request Your Free Audit →</a>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 <strong>WebSurf</strong> — The No. 1 SEO Company in Lagos. All rights reserved.</p>
+            <p style="margin-top: 6px; font-size: clamp(11px, 1vw, 13px);">
+                <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="contact.html">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

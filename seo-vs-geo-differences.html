@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SEO vs. GEO: What's Different? What's the Same? - WebSurf</title>
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .site-header {
+            background: #0f172a;
+            padding: 20px 0 16px;
+            border-bottom: 3px solid #2563eb;
+            width: 100%;
+        }
+
+        .site-header .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 0 16px;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: clamp(22px, 5vw, 34px);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+        .logo span {
+            color: #3b82f6;
+        }
+
+        .post-title-header {
+            color: #e2e8f0;
+            font-size: clamp(14px, 2.5vw, 22px);
+            font-weight: 600;
+            text-align: center;
+            max-width: 800px;
+            line-height: 1.3;
+            padding: 0 8px;
+        }
+
+        .breadcrumb-section {
+            background: #fff;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .breadcrumb-section .container {
+            padding: 0 16px;
+        }
+
+        .breadcrumb {
+            color: #64748b;
+            font-size: clamp(12px, 1.5vw, 14px);
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        .breadcrumb a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb span {
+            color: #475569;
+        }
+
+        .blog-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            padding: 24px 0 40px;
+            width: 100%;
+        }
+
+        article,
+        aside {
+            min-width: 0;
+        }
+
+        .post-container {
+            background: #fff;
+            border-radius: 12px;
+            padding: clamp(16px, 3vw, 40px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .post-meta {
+            font-size: clamp(12px, 1.2vw, 14px);
+            color: #64748b;
+            margin-bottom: 10px;
+            display: flex;
+            gap: clamp(8px, 1.5vw, 16px);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .post-meta .category-badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: clamp(10px, 1vw, 12px);
+        }
+
+        .post-title {
+            font-size: clamp(22px, 4.5vw, 40px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 16px;
+            color: #0f172a;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body {
+            font-size: clamp(15px, 1.4vw, 17px);
+            width: 100%;
+            overflow-wrap: break-word;
+        }
+
+        .post-body h2 {
+            font-size: clamp(20px, 3vw, 28px);
+            font-weight: 700;
+            margin: 32px 0 12px;
+            color: #0f172a;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body h3 {
+            font-size: clamp(17px, 2vw, 21px);
+            font-weight: 600;
+            margin: 22px 0 10px;
+            color: #1e293b;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body p {
+            margin-bottom: 16px;
+            color: #334155;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body ul,
+        .post-body ol {
+            margin: 0 0 16px 20px;
+            color: #334155;
+            padding-left: 4px;
+        }
+
+        .post-body li {
+            margin-bottom: 6px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .post-body code {
+            background: #eef2f6;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: clamp(13px, 1vw, 15px);
+            color: #1e293b;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            border-left: 5px solid #2563eb;
+            padding: clamp(14px, 2vw, 22px);
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .highlight-box ul {
+            margin: 6px 0 0 18px;
+            padding-left: 4px;
+        }
+
+        .highlight-box strong {
+            color: #0f172a;
+        }
+
+        .external-link {
+            color: #2563eb;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            word-wrap: break-word;
+            overflow-wrap: anywhere;
+        }
+        .external-link:hover {
+            color: #1d4ed8;
+        }
+
+        .related-posts {
+            margin-top: 36px;
+            padding-top: 24px;
+            border-top: 2px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .related-posts h3 {
+            font-size: clamp(18px, 2.5vw, 22px);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .related-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 16px 18px 20px;
+            border: 1px solid #eef2f6;
+            transition: box-shadow 0.2s, border-color 0.2s;
+            width: 100%;
+        }
+
+        .related-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            border-color: #dbeafe;
+        }
+
+        .related-card h4 {
+            font-size: clamp(14px, 1.4vw, 16px);
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+
+        .related-card h4 a {
+            color: #0f172a;
+            text-decoration: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .related-card h4 a:hover {
+            color: #2563eb;
+        }
+
+        .related-card .rel-excerpt {
+            font-size: clamp(13px, 1.1vw, 14px);
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .related-card .read-more-link {
+            display: inline-block;
+            font-size: clamp(13px, 1vw, 14px);
+            font-weight: 600;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .related-card .read-more-link:hover {
+            text-decoration: underline;
+        }
+
+        .author-bio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            background: #f8fafc;
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin-top: 32px;
+            border: 1px solid #eef2f6;
+            text-align: center;
+            width: 100%;
+        }
+
+        .author-bio .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .author-bio .bio-text {
+            font-size: clamp(13px, 1.2vw, 15px);
+            color: #334155;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .author-bio .bio-text strong {
+            color: #0f172a;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .sidebar-widget {
+            background: #fff;
+            border-radius: 12px;
+            padding: clamp(16px, 2.5vw, 24px);
+            border: 1px solid #eef2f6;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            width: 100%;
+        }
+
+        .sidebar-widget h4 {
+            font-size: clamp(16px, 1.8vw, 18px);
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .categories-list {
+            list-style: none;
+            width: 100%;
+        }
+
+        .categories-list li {
+            padding: 6px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .categories-list li:last-child {
+            border-bottom: none;
+        }
+
+        .categories-list a {
+            color: #334155;
+            text-decoration: none;
+            font-size: clamp(13px, 1.1vw, 15px);
+            display: flex;
+            justify-content: space-between;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .categories-list a:hover {
+            color: #2563eb;
+        }
+
+        .recent-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item .recent-title {
+            font-size: clamp(13px, 1.1vw, 15px);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .recent-item .recent-title a {
+            color: #0f172a;
+            text-decoration: none;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .recent-item .recent-title a:hover {
+            color: #2563eb;
+        }
+
+        .recent-item .recent-date {
+            font-size: clamp(11px, 1vw, 13px);
+            color: #94a3b8;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .cta-widget {
+            background: #0f172a;
+            color: #fff;
+            border: none;
+        }
+
+        .cta-widget h4 {
+            color: #fff;
+        }
+
+        .cta-widget p {
+            color: #cbd5e1;
+            font-size: clamp(13px, 1.1vw, 15px);
+            margin-bottom: 16px;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .btn-cta {
+            display: block;
+            background: #2563eb;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            width: 100%;
+            transition: background 0.2s;
+            font-size: clamp(13px, 1vw, 14px);
+        }
+
+        .btn-cta:hover {
+            background: #1d4ed8;
+        }
+
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 24px 0;
+            border-top: 3px solid #2563eb;
+            text-align: center;
+            font-size: clamp(12px, 1.2vw, 14px);
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        .site-footer .container {
+            padding: 0 16px;
+        }
+
+        .site-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            color: #fff;
+        }
+
+        @media (min-width: 769px) {
+            .blog-wrapper {
+                grid-template-columns: 2fr 1fr;
+                gap: 32px;
+                padding: 32px 0 48px;
+            }
+
+            .related-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .author-bio {
+                flex-direction: row;
+                text-align: left;
+            }
+
+            .post-container {
+                padding: 32px 36px;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .related-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .post-container {
+                padding: 40px 48px;
+            }
+
+            .blog-wrapper {
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .post-container {
+                padding: 14px 12px;
+                border-radius: 8px;
+            }
+
+            .post-title {
+                font-size: 20px;
+            }
+
+            .post-body {
+                font-size: 14px;
+            }
+
+            .post-body h2 {
+                font-size: 18px;
+            }
+
+            .post-body h3 {
+                font-size: 16px;
+            }
+
+            .post-body ul,
+            .post-body ol {
+                margin: 0 0 14px 16px;
+            }
+
+            .highlight-box {
+                padding: 12px 14px;
+            }
+
+            .sidebar-widget {
+                padding: 14px 12px;
+            }
+
+            .related-card {
+                padding: 12px 14px 16px;
+            }
+
+            .author-bio {
+                padding: 14px 14px;
+            }
+
+            .author-bio .avatar {
+                width: 44px;
+                height: 44px;
+                font-size: 16px;
+            }
+
+            .btn-cta {
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .post-title-header {
+                font-size: 13px;
+            }
+
+            .post-meta {
+                font-size: 11px;
+                gap: 6px;
+            }
+
+            .post-meta .category-badge {
+                font-size: 10px;
+                padding: 1px 8px;
+            }
+
+            .breadcrumb {
+                font-size: 11px;
+            }
+        }
+
+        img,
+        iframe,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a,
+        p,
+        li,
+        h1,
+        h2,
+        h3,
+        h4,
+        span {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <div class="logo">Web<span>Surf</span></div>
+            <h1 class="post-title-header">SEO vs. GEO: What's Different? What's the Same?</h1>
+        </div>
+    </header>
+
+    <div class="breadcrumb-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="https://websurfseocompany.vercel.app">Home</a> / <a href="https://websurfseocompany.vercel.app/blog.html">Blog</a> / <span>SEO vs. GEO: What's Different? What's the Same?</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="blog-wrapper">
+
+            <article>
+
+                <div class="post-container">
+
+                    <div class="post-meta">
+                        <span class="category-badge">SEO Strategy</span>
+                        <span>📅 June 22, 2026</span>
+                        <span>⏱ 8 min read</span>
+                    </div>
+
+                    <h1 class="post-title">SEO vs. GEO: What's Different? What's the Same?</h1>
+
+                    <div class="post-body">
+
+                        <p>If you've been paying attention to search marketing trends, you've probably heard the term GEO—Generative Engine Optimization—buzz around. Some claim it's the new SEO. Others say it's just a rebranding of existing practices.</p>
+
+                        <p>So what's actually different? And what's the same? This guide breaks down the distinctions and similarities between SEO and GEO, so you can make informed decisions about your strategy.</p>
+
+                        <h2>What Is SEO?</h2>
+
+                        <p>Search engine optimization (SEO) is the practice of improving your website to increase its visibility in traditional search engine results pages (SERPs). It focuses on optimising content, technical elements, and authority signals to rank higher on Google, Bing, and other search engines.</p>
+
+                        <p>Traditional SEO targets the "ten blue links"—the list of results users see when they perform a search query. Rankings are determined by relevance, authority, and user experience signals.</p>
+
+                        <p>If you're new to SEO fundamentals, our <a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026"><strong>keyword research guide</strong></a> covers the foundation of how search visibility works.</p>
+
+                        <h2>What Is GEO?</h2>
+
+                        <p>Generative Engine Optimization (GEO) is the practice of optimising content to perform well in AI-generated search results. These include Google's AI Overviews, ChatGPT, Perplexity, and other generative AI platforms that synthesise answers from multiple sources.</p>
+
+                        <p>Unlike traditional SEO, which optimises for ranking positions, GEO focuses on being cited as a source within AI-generated answers. The goal isn't just to appear on the first page—it's to be referenced within the AI's response itself.</p>
+
+                        <p>For a deeper dive into AI search strategies, check out our <a href="https://websurfseocompany.vercel.app/ai-search-optimization-guide"><strong>guide to AI search optimisation</strong></a>.</p>
+
+                        <h2>Key Differences Between SEO and GEO</h2>
+
+                        <p>While both disciplines aim to increase visibility, they operate on different principles.</p>
+
+                        <div class="highlight-box">
+                            <strong>📊 At a Glance:</strong>
+                            <ul>
+                                <li><strong>SEO:</strong> Optimises for ranking positions in traditional search results.</li>
+                                <li><strong>GEO:</strong> Optimises for citations and references within AI-generated answers.</li>
+                            </ul>
+                        </div>
+
+                        <h3>1. The Goal is Different</h3>
+
+                        <p><strong>SEO</strong> aims to rank #1—the top position in organic search results. The assumption is that higher rankings lead to more clicks and traffic.</p>
+
+                        <p><strong>GEO</strong> aims to be cited as a source within AI-generated answers. When a user asks an AI tool a question, your content should be referenced as an authoritative source, even if the user doesn't click through.</p>
+
+                        <h3>2. The Visibility Model is Different</h3>
+
+                        <p><strong>SEO</strong> relies on clicks. A ranking without clicks has limited value. The path to conversion goes through the search result page to your site.</p>
+
+                        <p><strong>GEO</strong> can deliver visibility even without clicks. If your content is cited in an AI answer, users encounter your brand and content—even if they never visit your site.</p>
+
+                        <p>This means measuring success also looks different. You'll need to track brand mentions, citation volume, and even zero-click visibility.</p>
+
+                        <p>For more on measuring these metrics, read our <a href="https://websurfseocompany.vercel.app/measure-seo-success-guide"><strong>guide to measuring SEO success</strong></a>.</p>
+
+                        <h3>3. The Optimization Targets are Different</h3>
+
+                        <p><strong>SEO</strong> optimises for:</p>
+
+                        <ul>
+                            <li>Keywords and relevance</li>
+                            <li>Backlinks and authority</li>
+                            <li>Technical performance (speed, mobile, etc.)</li>
+                            <li>User engagement signals</li>
+                        </ul>
+
+                        <p><strong>GEO</strong> optimises for:</p>
+
+                        <ul>
+                            <li>Clarity and conciseness—can the AI easily extract and cite your content?</li>
+                            <li>Structured data—does your content make it easy for AI to understand?</li>
+                            <li>Cited sources—are you referencing authoritative, verifiable sources?</li>
+                            <li>Answer relevance—does your content directly address common questions?</li>
+                        </ul>
+
+                        <h3>4. The Search Experience is Different</h3>
+
+                        <p><strong>SEO</strong> targets users who type queries into a search box and browse through results. The experience is list-based and requires clicking through to find answers.</p>
+
+                        <p><strong>GEO</strong> targets users who ask conversational questions to AI tools. The AI synthesises answers from multiple sources, delivering a direct response. The experience is conversation-based.</p>
+
+                        <h2>What's the Same Between SEO and GEO?</h2>
+
+                        <p>Despite the differences, SEO and GEO share significant overlap.</p>
+
+                        <h3>1. Quality Content Still Wins</h3>
+
+                        <p>Both traditional search engines and AI tools reward high-quality, accurate, and helpful content. Thin, low-quality content won't rank well in either environment.</p>
+
+                        <p>AI systems are sophisticated enough to evaluate content quality, authority, and depth.</p>
+
+                        <h3>2. Authority Signals Matter</h3>
+
+                        <p>Backlinks, brand mentions, and citations build credibility in both SEO and GEO. Being referenced by authoritative sources signals trustworthiness to both search engines and AI systems.</p>
+
+                        <h3>3. User Intent is Critical</h3>
+
+                        <p>Understanding what users actually want is essential for both. Whether you're optimising for a search result or an AI answer, you need to address the underlying intent.</p>
+
+                        <h3>4. Structured Data Enhances Visibility</h3>
+
+                        <p>Schema markup helps both search engines and AI tools understand your content. The cleaner your data, the easier it is for systems to interpret and use your content.</p>
+
+                        <h3>5. Trust and Transparency Are Essential</h3>
+
+                        <p>E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) matters in both SEO and GEO. Content that lacks these qualities won't perform well in either environment.</p>
+
+                        <h2>How to Build a Unified Strategy</h2>
+
+                        <p>You don't have to choose between SEO and GEO. Here's how to build a strategy that covers both.</p>
+
+                        <ol>
+                            <li><strong>Start with quality content:</strong> Write thorough, accurate content that addresses user questions. This is the foundation for both.</li>
+                            <li><strong>Optimise for clarity:</strong> Make your content easy to read and understand. Use clear headings, bullet points, and concise sentences.</li>
+                            <li><strong>Use structured data:</strong> Implement schema markup to help both search engines and AI tools understand your content.</li>
+                            <li><strong>Build authority:</strong> Earn backlinks and mentions from reputable sources. This signals trustworthiness to both systems.</li>
+                            <li><strong>Monitor both visibility types:</strong> Track traditional rankings and AI citations. Differentiate between them in your reporting.</li>
+                            <li><strong>Adapt as the landscape evolves:</strong> Both SEO and GEO are constantly changing. Stay informed and adjust your strategy accordingly.</li>
+                        </ol>
+
+                        <p>The search ecosystem is expanding. Traditional search engines and AI tools coexist, and both can drive visibility and revenue for your business.</p>
+
+                        <p>If you need professional help navigating this evolving landscape, working with <a href="https://websurfseocompany.vercel.app/" class="external-link"><strong>SEO experts in Lagos</strong></a> who understand both SEO and GEO can help you build a strategy that covers all bases.</p>
+
+                    </div>
+
+                    <!-- ===== AUTHOR BIO ===== -->
+                    <div class="author-bio">
+                        <div class="avatar">WS</div>
+                        <div class="bio-text">
+                            <strong>The WebSurf Team</strong><br />
+                            WebSurf is the premier SEO company in Lagos, dedicated to turning search rankings into real revenue. We combine technical SEO audits, strategic keyword research, and ethical link building to deliver first-page Google rankings.
+                        </div>
+                    </div>
+
+                    <!-- ===== RELATED POSTS ===== -->
+                    <section class="related-posts">
+                        <h3>📚 You Might Also Like</h3>
+                        <div class="related-grid">
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026">How to Do Keyword Research in 2026: 6 Ways + Framework</a></h4>
+                                <p class="rel-excerpt">Learn how to find the keywords your audience is actually searching for and build a strategy around them.</p>
+                                <a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/ai-search-optimization-guide">How to Optimize Your Content for AI Search and Agents</a></h4>
+                                <p class="rel-excerpt">Learn how to adapt your content strategy for AI-powered search and generative engines.</p>
+                                <a href="https://websurfseocompany.vercel.app/ai-search-optimization-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                            <div class="related-card">
+                                <h4><a href="https://websurfseocompany.vercel.app/measure-seo-success-guide">How to Measure SEO Success: Metrics That Actually Matter</a></h4>
+                                <p class="rel-excerpt">Learn which metrics to track and how to measure the ROI of your SEO efforts.</p>
+                                <a href="https://websurfseocompany.vercel.app/measure-seo-success-guide" class="read-more-link">Read More →</a>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+
+            </article>
+
+            <aside class="sidebar">
+
+                <div class="sidebar-widget">
+                    <h4>📂 Categories</h4>
+                    <ul class="categories-list">
+                        <li><a href="#">SEO Fundamentals <span>1</span></a></li>
+                        <li><a href="#">Keyword Research <span>1</span></a></li>
+                        <li><a href="#">Technical SEO <span>1</span></a></li>
+                        <li><a href="#">On-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Off-Page SEO <span>1</span></a></li>
+                        <li><a href="#">Ecommerce SEO <span>1</span></a></li>
+                        <li><a href="#">Local SEO <span>1</span></a></li>
+                        <li><a href="#">E-E-A-T & Trust <span>1</span></a></li>
+                        <li><a href="#">SEO Strategy <span>1</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h4>🕐 Recent Posts</h4>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/what-is-seo-beginners-guide">What is SEO? A Complete Beginner's Guide to Search Engine Optimization</a></div>
+                        <span class="recent-date">June 14, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/keyword-research-guide-2026">How to Do Keyword Research in 2026: 6 Ways + Framework</a></div>
+                        <span class="recent-date">June 15, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/technical-seo-basics-guide">Technical SEO Basics: Best Practices for Crawling &amp; Indexing</a></div>
+                        <span class="recent-date">June 16, 2026</span>
+                    </div>
+                    <div class="recent-item">
+                        <div class="recent-title"><a href="https://websurfseocompany.vercel.app/on-page-seo-guide">What Is On-Page SEO? And How to Do It Right</a></div>
+                        <span class="recent-date">June 17, 2026</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget cta-widget">
+                    <h4>🚀 Get Your Free SEO Audit</h4>
+                    <p>Identify what's holding your site back. No obligation. Delivered within 48 hours.</p>
+                    <a href="contact.html" class="btn-cta">Request Your Free Audit →</a>
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 <strong>WebSurf</strong> — The No. 1 SEO Company in Lagos. All rights reserved.</p>
+            <p style="margin-top: 6px; font-size: clamp(11px, 1vw, 13px);">
+                <a href="#">Privacy Policy</a> · <a href="#">Terms</a> · <a href="contact.html">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
